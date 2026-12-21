@@ -2,7 +2,7 @@
 <html lang="id" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Motion Studio Local — Canvas Microstock Exporter</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -91,22 +91,28 @@
       tab-size: 2;
       line-height: 1.55;
     }
+
+    @media (max-width: 639px) {
+      button, select, input[type="number"], input[type="text"] {
+        min-height: 36px;
+      }
+    }
   </style>
 </head>
-<body class="bg-studio-bg text-slate-100 font-sans min-h-screen flex flex-col selection:bg-violet-500/30 selection:text-violet-200">
+<body class="bg-studio-bg text-slate-100 font-sans min-h-screen flex flex-col overflow-x-hidden selection:bg-violet-500/30 selection:text-violet-200">
 
-  <!-- TOP BAR / HEADER -->
+  <!-- TOP BAR / HEADER (RESPONSIF) -->
   <header class="sticky top-0 z-40 border-b border-studio-border bg-studio-panel/95 backdrop-blur-md">
-    <div class="max-w-[1640px] mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-[1640px] mx-auto px-3 sm:px-5 py-2.5 min-h-[3.5rem] flex flex-wrap items-center justify-between gap-2 sm:gap-3">
       <!-- Kiri: Mode Toggle CANVAS / SVG MOTION -->
       <div class="flex items-center gap-2 sm:gap-3">
         <div class="flex items-center p-1 rounded-full bg-studio-bg border border-studio-border">
-          <button id="modeCanvasBtn" type="button" class="px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-wide bg-amber-500 text-slate-950 neon-glow-amber transition">
+          <button id="modeCanvasBtn" type="button" class="px-2.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-wide bg-amber-500 text-slate-950 neon-glow-amber transition whitespace-nowrap">
             CANVAS
           </button>
-          <button id="modeSvgBtn" type="button" class="px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-slate-400 hover:text-slate-200 flex items-center gap-1.5 transition">
+          <button id="modeSvgBtn" type="button" class="px-2.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-slate-400 hover:text-slate-200 flex items-center gap-1.5 transition whitespace-nowrap">
             <span>SVG MOTION</span>
-            <span class="text-[9px] uppercase px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">SVG</span>
+            <span class="hidden sm:inline text-[9px] uppercase px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">SVG</span>
           </button>
         </div>
 
@@ -121,15 +127,15 @@
       </div>
 
       <!-- Tengah: Tab KODE JS / VISUAL LAYER -->
-      <div class="flex items-center p-1 rounded-full bg-studio-bg border border-studio-border">
-        <button id="tabKodeJs" type="button" class="px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 bg-indigo-600/25 text-indigo-200 border border-indigo-500/40 transition">
-          <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <div class="flex items-center p-1 rounded-full bg-studio-bg border border-studio-border order-3 md:order-2 w-full md:w-auto justify-center">
+        <button id="tabKodeJs" type="button" class="flex-1 md:flex-none justify-center px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 bg-indigo-600/25 text-indigo-200 border border-indigo-500/40 transition whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 text-cyan-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
           </svg>
           <span>KODE JS</span>
         </button>
-        <button id="tabVisualLayer" type="button" class="px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 text-slate-400 hover:text-slate-200 border border-transparent transition">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button id="tabVisualLayer" type="button" class="flex-1 md:flex-none justify-center px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 text-slate-400 hover:text-slate-200 border border-transparent transition whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3" />
           </svg>
           <span>VISUAL LAYER</span>
@@ -137,56 +143,57 @@
       </div>
 
       <!-- Kanan: BUAT PROMPT + Toggle Terminal -->
-      <div class="flex items-center gap-2">
-        <button id="btnTogglePromptDrawer" type="button" class="px-3 sm:px-4 py-2 rounded-full text-[11px] sm:text-xs font-bold tracking-wide bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-200 border border-indigo-400/40 flex items-center gap-1.5 transition">
-          <svg class="w-3.5 h-3.5 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <div class="flex items-center gap-1.5 sm:gap-2 order-2 md:order-3">
+        <button id="btnTogglePromptDrawer" type="button" class="px-2.5 sm:px-4 py-2 rounded-full text-[11px] sm:text-xs font-bold tracking-wide bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-200 border border-indigo-400/40 flex items-center gap-1.5 transition whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 text-cyan-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
           </svg>
-          <span>BUAT PROMPT</span>
+          <span>PROMPT</span>
         </button>
 
-        <button id="btnToggleTerminal" type="button" class="px-3 sm:px-4 py-2 rounded-full text-[11px] sm:text-xs font-bold tracking-wide bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 flex items-center gap-1.5 transition">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <button id="btnToggleTerminal" type="button" class="px-2.5 sm:px-4 py-2 rounded-full text-[11px] sm:text-xs font-bold tracking-wide bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 flex items-center gap-1.5 transition whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
           </svg>
-          <span id="toggleTerminalLabel">SEMBUNYIKAN TERMINAL</span>
+          <span id="toggleTerminalLabel" class="hidden sm:inline">SEMBUNYIKAN TERMINAL</span>
+          <span id="toggleTerminalLabelMobile" class="sm:hidden">TERMINAL</span>
         </button>
       </div>
     </div>
   </header>
 
   <!-- MAIN WORKSPACE -->
-  <main class="flex-1 max-w-[1640px] w-full mx-auto p-3 sm:p-5 flex flex-col gap-4">
+  <main class="flex-1 max-w-[1640px] w-full mx-auto p-2.5 sm:p-4 lg:p-5 flex flex-col gap-3 sm:gap-4">
 
     <!-- PANEL BUAT PROMPT DI ATAS -->
-    <section id="promptDrawerSection" class="hidden bg-studio-panel border border-indigo-500/40 rounded-2xl p-4 sm:p-5 shadow-2xl shadow-black/50 flex flex-col gap-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-studio-border">
-        <div>
-          <h2 class="text-sm font-extrabold tracking-wide text-cyan-300 flex items-center gap-2">
+    <section id="promptDrawerSection" class="hidden bg-studio-panel border border-indigo-500/40 rounded-2xl p-3.5 sm:p-5 shadow-2xl shadow-black/50 flex flex-col gap-3.5 sm:gap-4">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-studio-border">
+        <div class="min-w-0">
+          <h2 class="text-xs sm:text-sm font-extrabold tracking-wide text-cyan-300 flex items-center gap-2">
             <span>✦</span>
             <span>PEMBUAT PROMPT MICROSTOCK &amp; KONSEP CANVAS</span>
           </h2>
-          <p class="text-xs text-slate-400 mt-0.5">Tulis tema atau kata-kata sederhana, lalu atur durasi, jumlah scene, gaya visual, rasio, resolusi, dan latar belakang video.</p>
+          <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Tulis tema atau kata-kata sederhana, lalu atur durasi, jumlah scene, gaya visual, rasio, resolusi, dan latar belakang video.</p>
         </div>
-        <button id="btnClosePromptDrawer" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-studio-bg hover:bg-slate-800 text-slate-300 border border-studio-border transition">
+        <button id="btnClosePromptDrawer" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-studio-bg hover:bg-slate-800 text-slate-300 border border-studio-border transition shrink-0">
           ✕ Tutup
         </button>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
         <div class="flex flex-col gap-1">
           <label for="promptDurInput" class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Durasi (detik)</label>
-          <input id="promptDurInput" type="number" min="0.5" max="600" step="0.5" value="10" class="px-3 py-2 rounded-xl bg-studio-bg border border-studio-border text-xs font-mono text-slate-100 focus:outline-none focus:border-violet-500" />
+          <input id="promptDurInput" type="number" min="0.5" max="600" step="0.5" value="10" class="w-full px-3 py-2 rounded-xl bg-studio-bg border border-studio-border text-xs font-mono text-slate-100 focus:outline-none focus:border-violet-500" />
         </div>
 
         <div class="flex flex-col gap-1">
           <label for="promptSceneInput" class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Jumlah Scene</label>
-          <input id="promptSceneInput" type="number" min="1" max="30" step="1" value="3" class="px-3 py-2 rounded-xl bg-studio-bg border border-studio-border text-xs font-mono text-slate-100 focus:outline-none focus:border-violet-500" />
+          <input id="promptSceneInput" type="number" min="1" max="30" step="1" value="3" class="w-full px-3 py-2 rounded-xl bg-studio-bg border border-studio-border text-xs font-mono text-slate-100 focus:outline-none focus:border-violet-500" />
         </div>
 
         <div class="flex flex-col gap-1">
           <label for="promptStyleSelect" class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Gaya Visual</label>
-          <select id="promptStyleSelect" class="px-3 py-2 rounded-xl bg-studio-bg border border-studio-border text-xs font-medium text-slate-100 focus:outline-none focus:border-violet-500">
+          <select id="promptStyleSelect" class="w-full px-3 py-2 rounded-xl bg-studio-bg border border-studio-border text-xs font-medium text-slate-100 focus:outline-none focus:border-violet-500">
             <option value="Flat Vector" selected>Flat Vector</option>
             <option value="Flat Vector Modern">Flat Vector Modern</option>
             <option value="Dark Tech UI / Telemetry">Dark Tech UI / Telemetry</option>
@@ -197,7 +204,7 @@
 
         <div class="flex flex-col gap-1">
           <label for="promptRatioSelect" class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Rasio</label>
-          <select id="promptRatioSelect" class="px-3 py-2 rounded-xl bg-studio-bg border border-studio-border text-xs font-medium text-slate-100 focus:outline-none focus:border-violet-500">
+          <select id="promptRatioSelect" class="w-full px-3 py-2 rounded-xl bg-studio-bg border border-studio-border text-xs font-medium text-slate-100 focus:outline-none focus:border-violet-500">
             <option value="16:9" selected>16:9</option>
             <option value="9:16">9:16</option>
             <option value="1:1">1:1</option>
@@ -206,7 +213,7 @@
 
         <div class="flex flex-col gap-1">
           <label for="promptResSelect" class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Resolusi</label>
-          <select id="promptResSelect" class="px-3 py-2 rounded-xl bg-studio-bg border border-studio-border text-xs font-medium text-slate-100 focus:outline-none focus:border-violet-500">
+          <select id="promptResSelect" class="w-full px-3 py-2 rounded-xl bg-studio-bg border border-studio-border text-xs font-medium text-slate-100 focus:outline-none focus:border-violet-500">
             <option value="1080p (Full HD)" selected>1080p (Full HD)</option>
             <option value="720p (HD)">720p (HD)</option>
             <option value="2K (1440p QHD)">2K (1440p QHD)</option>
@@ -216,7 +223,7 @@
 
         <div class="flex flex-col gap-1">
           <label for="promptBgSelect" class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Latar Belakang</label>
-          <select id="promptBgSelect" class="px-3 py-2 rounded-xl bg-studio-bg border border-studio-border text-xs font-medium text-slate-100 focus:outline-none focus:border-violet-500">
+          <select id="promptBgSelect" class="w-full px-3 py-2 rounded-xl bg-studio-bg border border-studio-border text-xs font-medium text-slate-100 focus:outline-none focus:border-violet-500">
             <option value="Bebas / Disesuaikan secara artistik oleh AI" selected>Bebas / Artistik AI</option>
             <option value="Dark Navy Tech Gradient (Kontras Tinggi)">Dark Navy Tech</option>
             <option value="Light Clean Studio Gradient">Light Clean Studio</option>
@@ -224,36 +231,36 @@
           </select>
         </div>
 
-        <div class="flex flex-col gap-1 sm:col-span-2 lg:col-span-6">
+        <div class="flex flex-col gap-1 sm:col-span-2 md:col-span-3 lg:col-span-6">
           <label for="promptDescInput" class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Tema / Ide Sederhana Pengguna</label>
           <textarea id="promptDescInput" rows="2" placeholder="Contoh: Cozy Winter Holiday & Cabin Getaway (Liburan Musim Dingin & Kabin Hangat), atau tulis kata-kata sederhana apa saja..." class="w-full px-3 py-2 rounded-xl bg-studio-bg border border-studio-border text-xs text-slate-100 focus:outline-none focus:border-violet-500"></textarea>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <button id="btnGeneratePromptNow" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white neon-glow-purple transition">
+        <button id="btnGeneratePromptNow" type="button" class="w-full sm:w-auto px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white neon-glow-purple transition">
           ✦ Buat Prompt Sekarang
         </button>
-        <button id="btnCopyGeneratedPrompt" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/35 transition">
+        <button id="btnCopyGeneratedPrompt" type="button" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/35 transition">
           Salin Prompt
         </button>
-        <button id="btnSendPromptToEditor" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-studio-bg hover:bg-slate-800 text-slate-200 border border-studio-border transition">
+        <button id="btnSendPromptToEditor" type="button" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs font-semibold bg-studio-bg hover:bg-slate-800 text-slate-200 border border-studio-border transition">
           Taruh ke Editor
         </button>
       </div>
 
-      <textarea id="generatedPromptOutput" rows="14" spellcheck="false" placeholder="Prompt lengkap beserta konsep video, aturan latar belakang, timeline motion studio, aturan durasi, dan aturan kode akan muncul di sini..." class="w-full p-3 rounded-xl bg-[#060811] border border-studio-border font-mono text-[12px] text-indigo-100 focus:outline-none focus:border-cyan-400"></textarea>
+      <textarea id="generatedPromptOutput" rows="10" spellcheck="false" placeholder="Prompt lengkap beserta konsep video, aturan latar belakang, timeline motion studio, aturan durasi, dan aturan kode akan muncul di sini..." class="w-full p-3 rounded-xl bg-[#060811] border border-studio-border font-mono text-[11px] sm:text-[12px] text-indigo-100 focus:outline-none focus:border-cyan-400"></textarea>
     </section>
 
-    <!-- Upper Split Grid: Terminal/Editor + Canvas Preview -->
-    <div id="workspaceGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+    <!-- Upper Split Grid: Di HP Preview di atas (order-1), Editor di bawah (order-2) -->
+    <div id="workspaceGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-stretch">
 
-      <!-- PANEL KIRI: TERMINAL / EDITOR KODE JS -->
-      <section id="terminalPanel" class="lg:col-span-5 flex flex-col bg-studio-panel border border-studio-border rounded-2xl overflow-hidden shadow-2xl shadow-black/40 transition-all duration-200">
+      <!-- PANEL KIRI (Desktop) / BAWAH (Mobile): TERMINAL / EDITOR KODE JS -->
+      <section id="terminalPanel" class="order-2 lg:order-1 lg:col-span-5 flex flex-col bg-studio-panel border border-studio-border rounded-2xl overflow-hidden shadow-2xl shadow-black/40 transition-all duration-200 min-w-0">
 
         <!-- View: KODE JS -->
-        <div id="panelKodeJsView" class="flex flex-col flex-1">
-          <div class="px-3.5 py-2.5 border-b border-studio-border bg-studio-card/70 flex flex-wrap items-center justify-between gap-2">
+        <div id="panelKodeJsView" class="flex flex-col flex-1 min-w-0">
+          <div class="px-3 sm:px-3.5 py-2.5 border-b border-studio-border bg-studio-card/70 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-1.5">
               <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
               <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
@@ -262,13 +269,13 @@
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
               <button id="btnQuickPaste" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 transition">
-                Quick Paste
+                Paste
               </button>
               <button id="btnFormatCode" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
                 Format
               </button>
               <button id="btnClearCode" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition">
-                Kosongkan
+                Hapus
               </button>
               <button id="btnRunCode" type="button" class="px-3 py-1 rounded-lg text-[11px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-600/30 transition">
                 ▶ Jalankan
@@ -276,8 +283,8 @@
             </div>
           </div>
 
-          <div class="px-3.5 py-2 border-b border-studio-border bg-studio-bg/80 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
-            <div class="flex items-center gap-3 flex-wrap">
+          <div class="px-3 sm:px-3.5 py-2 border-b border-studio-border bg-studio-bg/80 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px] font-mono">
+            <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
               <span id="checkDrawFn" class="inline-flex items-center gap-1 text-slate-400">
                 <span>○</span> draw(ctx,time,w,h)
               </span>
@@ -291,22 +298,22 @@
             <textarea
               id="codeEditor"
               spellcheck="false"
-              class="w-full h-[360px] lg:h-[420px] p-3.5 bg-[#060811] text-indigo-100 font-mono text-[12px] sm:text-[12.5px] resize-none focus:outline-none focus:ring-2 focus:ring-inset focus:ring-violet-500/40"
+              class="w-full h-[260px] sm:h-[340px] lg:h-[420px] p-3 sm:p-3.5 bg-[#060811] text-indigo-100 font-mono text-[11.5px] sm:text-[12.5px] resize-y lg:resize-none focus:outline-none focus:ring-2 focus:ring-inset focus:ring-violet-500/40"
               placeholder="// Tempel kode JavaScript di sini (gunakan function draw(ctx, time, width, height) { ... })"
             ></textarea>
           </div>
 
-          <div id="codeLogBox" class="px-3.5 py-2 border-t border-studio-border bg-studio-card/50 text-[11px] font-mono text-slate-400 flex items-start gap-2 max-h-24 overflow-y-auto">
+          <div id="codeLogBox" class="px-3 sm:px-3.5 py-2 border-t border-studio-border bg-studio-card/50 text-[10.5px] sm:text-[11px] font-mono text-slate-400 flex items-start gap-2 max-h-24 overflow-y-auto">
             <span id="codeLogIcon" class="shrink-0">•</span>
-            <span id="codeLogText">Editor kosong. Tempel kode JavaScript lalu klik Jalankan atau PLAY.</span>
+            <span id="codeLogText" class="break-words">Editor kosong. Tempel kode JavaScript lalu klik Jalankan atau PLAY.</span>
           </div>
 
-          <div class="px-3.5 py-2.5 border-t border-studio-border bg-studio-panel flex flex-wrap items-center gap-2">
-            <input id="presetNameInput" type="text" placeholder="Nama preset (mis: Sensor MQTT 1)..." class="flex-1 min-w-[140px] px-2.5 py-1.5 rounded-lg bg-studio-bg border border-studio-border text-xs text-slate-100 focus:outline-none focus:border-violet-500" />
+          <div class="px-3 sm:px-3.5 py-2.5 border-t border-studio-border bg-studio-panel flex flex-wrap items-center gap-2">
+            <input id="presetNameInput" type="text" placeholder="Nama preset..." class="flex-1 min-w-[130px] px-2.5 py-1.5 rounded-lg bg-studio-bg border border-studio-border text-xs text-slate-100 focus:outline-none focus:border-violet-500" />
             <button id="btnSavePreset" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 transition">
               Simpan
             </button>
-            <select id="presetSelect" class="px-2.5 py-1.5 rounded-lg bg-studio-bg border border-studio-border text-xs text-slate-200 max-w-[145px] focus:outline-none focus:border-violet-500">
+            <select id="presetSelect" class="flex-1 sm:flex-none px-2.5 py-1.5 rounded-lg bg-studio-bg border border-studio-border text-xs text-slate-200 max-w-full sm:max-w-[145px] focus:outline-none focus:border-violet-500">
               <option value="">-- Muat Preset --</option>
             </select>
             <button id="btnDeletePreset" type="button" title="Hapus preset terpilih" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition">
@@ -316,33 +323,33 @@
         </div>
 
         <!-- View: VISUAL LAYER -->
-        <div id="panelVisualLayerView" class="hidden flex-col flex-1 p-4 gap-4 bg-studio-panel">
+        <div id="panelVisualLayerView" class="hidden flex-col flex-1 p-3.5 sm:p-4 gap-3.5 bg-studio-panel">
           <div>
             <h3 class="text-sm font-bold text-white">Pengaturan Visual Layer</h3>
             <p class="text-xs text-slate-400 mt-0.5">Kontrol cepat tampilan pratinjau kanvas dan panduan komposisi microstock.</p>
           </div>
 
           <div class="flex flex-col gap-3">
-            <label class="flex items-center justify-between p-3 rounded-xl bg-studio-card border border-studio-border cursor-pointer">
+            <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-studio-card border border-studio-border cursor-pointer">
               <div>
                 <div class="text-xs font-semibold text-white">Alpha Transparan (Checkerboard)</div>
                 <div class="text-[11px] text-slate-400">Tampilkan pola papan catur di belakang objek transparan.</div>
               </div>
-              <input id="layerAlphaToggle" type="checkbox" checked class="w-4 h-4 accent-cyan-400 rounded" />
+              <input id="layerAlphaToggle" type="checkbox" checked class="w-4 h-4 accent-cyan-400 rounded shrink-0" />
             </label>
 
-            <label class="flex items-center justify-between p-3 rounded-xl bg-studio-card border border-studio-border cursor-pointer">
+            <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-studio-card border border-studio-border cursor-pointer">
               <div>
                 <div class="text-xs font-semibold text-white">Safe Zone &amp; Rule of Thirds Grid</div>
                 <div class="text-[11px] text-slate-400">Panduan tepi aman 90% / 80% agar elemen tidak terpotong.</div>
               </div>
-              <input id="layerGridToggle" type="checkbox" class="w-4 h-4 accent-violet-500 rounded" />
+              <input id="layerGridToggle" type="checkbox" class="w-4 h-4 accent-violet-500 rounded shrink-0" />
             </label>
 
             <div class="p-3 rounded-xl bg-studio-card border border-studio-border flex flex-col gap-2">
-              <div class="flex items-center justify-between">
+              <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-semibold text-white">Overlay Teks / Watermark Pratinjau</span>
-                <input id="layerWatermarkToggle" type="checkbox" class="w-4 h-4 accent-amber-400 rounded" />
+                <input id="layerWatermarkToggle" type="checkbox" class="w-4 h-4 accent-amber-400 rounded shrink-0" />
               </div>
               <input id="layerWatermarkText" type="text" value="PREVIEW • MICROSTOCK" class="w-full px-3 py-1.5 rounded-lg bg-studio-bg border border-studio-border text-xs font-mono text-slate-200 focus:outline-none focus:border-violet-500" />
               <p class="text-[10px] text-slate-500">Hanya muncul di pratinjau layar, tidak ikut dirender ke file video akhir.</p>
@@ -353,27 +360,27 @@
                 <div class="text-xs font-semibold text-white">Warna Latar Dasar Kanvas</div>
                 <div class="text-[11px] text-slate-400">Digunakan jika Alpha Transparan dimatikan.</div>
               </div>
-              <input id="layerBgColor" type="color" value="#070913" class="w-10 h-8 rounded cursor-pointer bg-transparent border border-studio-border" />
+              <input id="layerBgColor" type="color" value="#070913" class="w-10 h-8 rounded cursor-pointer bg-transparent border border-studio-border shrink-0" />
             </div>
           </div>
         </div>
 
         <!-- View: SVG MOTION -->
-        <div id="panelSvgMotionView" class="hidden flex-col flex-1 p-3.5 gap-3 bg-studio-panel">
+        <div id="panelSvgMotionView" class="hidden flex-col flex-1 p-3 sm:p-3.5 gap-3 bg-studio-panel min-w-0">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-studio-border">
-            <div>
+            <div class="min-w-0">
               <h3 class="text-xs sm:text-sm font-bold text-cyan-300">Editor SVG Motion Berbasis Waktu</h3>
-              <p class="text-[11px] text-slate-400">Tulis kode/markup SVG atau fungsi <code class="text-indigo-200">drawSvg(svgEl, time, width, height)</code> &amp; sinkronkan ke kanvas/render.</p>
+              <p class="text-[11px] text-slate-400">Tulis kode/markup SVG atau fungsi <code class="text-indigo-200">drawSvg(svgEl, time, width, height)</code>.</p>
             </div>
-            <div class="flex items-center gap-1.5">
+            <div class="flex flex-wrap items-center gap-1.5">
               <button id="btnInsertSampleSvg" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 transition">
-                Contoh SVG
+                Contoh
               </button>
               <button id="btnClearSvg" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition">
-                Kosongkan
+                Hapus
               </button>
               <button id="btnRunSvg" type="button" class="px-3 py-1 rounded-lg text-[11px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition">
-                ▶ Jalankan SVG
+                ▶ Jalankan
               </button>
             </div>
           </div>
@@ -381,18 +388,18 @@
           <textarea
             id="svgCodeEditor"
             spellcheck="false"
-            class="w-full h-[290px] lg:h-[340px] p-3 rounded-xl bg-[#060811] border border-studio-border text-cyan-100 font-mono text-[12px] resize-none focus:outline-none focus:border-cyan-400"
+            class="w-full h-[240px] sm:h-[300px] lg:h-[340px] p-3 rounded-xl bg-[#060811] border border-studio-border text-cyan-100 font-mono text-[11.5px] sm:text-[12px] resize-y lg:resize-none focus:outline-none focus:border-cyan-400"
             placeholder="// Tempel <svg>...</svg> atau tulis function drawSvg(svg, time, width, height) { ... }"
           ></textarea>
 
-          <div id="svgLogBox" class="px-3 py-2 rounded-xl border border-studio-border bg-studio-card/50 text-[11px] font-mono text-slate-400 flex items-start gap-2">
+          <div id="svgLogBox" class="px-3 py-2 rounded-xl border border-studio-border bg-studio-card/50 text-[10.5px] sm:text-[11px] font-mono text-slate-400 flex items-start gap-2">
             <span id="svgLogIcon" class="shrink-0">•</span>
-            <span id="svgLogText">Mode SVG Motion aktif. Masukkan markup SVG atau fungsi drawSvg(svg, time, width, height).</span>
+            <span id="svgLogText" class="break-words">Mode SVG Motion aktif. Masukkan markup SVG atau fungsi drawSvg(svg, time, width, height).</span>
           </div>
         </div>
 
         <!-- Panel Suara Narasi + Impor File Audio + Editor Tata Letak Suara -->
-        <div id="narrationPanel" class="p-3.5 border-t border-studio-border bg-studio-card/65 flex flex-col gap-2.5">
+        <div id="narrationPanel" class="p-3 sm:p-3.5 border-t border-studio-border bg-studio-card/65 flex flex-col gap-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <span class="text-xs font-bold text-amber-300">🔊 Suara Narasi</span>
@@ -401,7 +408,7 @@
             <div class="flex flex-wrap items-center gap-2">
               <label class="inline-flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer">
                 <input id="narrationSyncPlayToggle" type="checkbox" checked class="w-3.5 h-3.5 accent-amber-400 rounded" />
-                <span>Ikut Alur Video</span>
+                <span>Ikut Video</span>
               </label>
               <button
                 id="btnToggleAudioLayoutEditor"
@@ -410,41 +417,41 @@
                 class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-400/40 flex items-center gap-1 transition"
               >
                 <span>🎚</span>
-                <span id="audioLayoutBtnLabel">Editor Tata Letak Suara</span>
+                <span id="audioLayoutBtnLabel">Tata Letak Suara</span>
               </button>
             </div>
           </div>
 
           <div class="p-2.5 rounded-xl bg-studio-bg/90 border border-studio-border flex flex-col gap-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2 min-w-0">
+              <div class="flex flex-wrap items-center gap-2 min-w-0">
                 <label for="audioFileInput" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/35 cursor-pointer transition shrink-0">
-                  ＋ Impor Audio (MP3/WAV/OGG)
+                  ＋ Impor Audio
                 </label>
                 <input id="audioFileInput" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.webm" class="hidden" />
-                <span id="audioFileMeta" class="text-[11px] font-mono text-slate-400 truncate">Belum ada file audio narasi</span>
+                <span id="audioFileMeta" class="text-[11px] font-mono text-slate-400 truncate max-w-[200px] sm:max-w-none">Belum ada file audio</span>
               </div>
               <button id="btnClearAudioFile" type="button" class="hidden px-2 py-1 rounded-lg text-[10px] font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition shrink-0">
-                Hapus Audio
+                Hapus
               </button>
             </div>
           </div>
 
           <div id="audioLayoutEditorDrawer" class="hidden p-3 rounded-xl bg-[#070b18] border border-indigo-500/45 flex flex-col gap-3 shadow-inner">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-studio-border">
-              <div>
+              <div class="min-w-0">
                 <div class="text-[11px] font-extrabold tracking-wide text-cyan-300">🎚 EDITOR TATA LETAK &amp; TIMELINE SUARA</div>
-                <div id="audioLayoutSummary" class="text-[10px] font-mono text-slate-400">Mulai: 0.00s • Potong: 0.00s–0.00s • Durasi klip: 0.00s</div>
+                <div id="audioLayoutSummary" class="text-[10px] font-mono text-slate-400 break-words">Mulai: 0.00s • Potong: 0.00s–0.00s • Durasi klip: 0.00s</div>
               </div>
-              <button id="btnResetAudioLayout" type="button" class="px-2 py-1 rounded-md text-[10px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
-                Reset Tata Letak
+              <button id="btnResetAudioLayout" type="button" class="px-2 py-1 rounded-md text-[10px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition shrink-0">
+                Reset
               </button>
             </div>
 
             <div class="flex flex-col gap-1.5">
-              <div class="flex justify-between text-[10px] font-mono text-slate-400">
-                <span>TIMELINE VIDEO (0.00s – <span id="layoutVideoDurLabel">10.00s</span>)</span>
-                <span id="layoutActiveRangeLabel" class="text-amber-300">Posisi aktif: 0.00s – 0.00s</span>
+              <div class="flex flex-wrap justify-between gap-1 text-[10px] font-mono text-slate-400">
+                <span>TIMELINE (0.00s – <span id="layoutVideoDurLabel">10.00s</span>)</span>
+                <span id="layoutActiveRangeLabel" class="text-amber-300">Aktif: 0.00s – 0.00s</span>
               </div>
               <div id="audioTrackBar" title="Klik pada track untuk memindahkan titik mulai (offset) suara" class="relative h-8 rounded-lg bg-studio-card border border-studio-border overflow-hidden select-none cursor-pointer">
                 <div id="audioClipBlock" class="hidden absolute top-1 bottom-1 rounded-md bg-gradient-to-r from-amber-500/40 via-indigo-500/45 to-cyan-500/40 border border-amber-300/80 flex items-center px-2 overflow-hidden transition-all duration-75">
@@ -457,16 +464,16 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div class="flex flex-col gap-1 p-2 rounded-lg bg-studio-card/70 border border-studio-border">
                 <div class="flex justify-between text-[10px] font-mono">
-                  <span class="text-slate-300 font-semibold">MULAI DI VIDEO (OFFSET)</span>
+                  <span class="text-slate-300 font-semibold">MULAI (OFFSET)</span>
                   <span id="audioOffsetVal" class="text-amber-300 font-bold">0.00s</span>
                 </div>
                 <input id="audioOffsetSlider" type="range" min="0" max="10" step="0.05" value="0" class="w-full" />
                 <div class="flex items-center justify-between gap-1 pt-0.5 flex-wrap">
                   <div class="flex gap-1">
-                    <button type="button" data-nudge="-0.5" class="audio-nudge-btn px-1.5 py-0.5 rounded bg-studio-bg hover:bg-slate-800 text-[10px] font-mono text-slate-300 border border-studio-border">-0.5s</button>
-                    <button type="button" data-nudge="-0.1" class="audio-nudge-btn px-1.5 py-0.5 rounded bg-studio-bg hover:bg-slate-800 text-[10px] font-mono text-slate-300 border border-studio-border">-0.1s</button>
-                    <button type="button" data-nudge="0.1" class="audio-nudge-btn px-1.5 py-0.5 rounded bg-studio-bg hover:bg-slate-800 text-[10px] font-mono text-slate-300 border border-studio-border">+0.1s</button>
-                    <button type="button" data-nudge="0.5" class="audio-nudge-btn px-1.5 py-0.5 rounded bg-studio-bg hover:bg-slate-800 text-[10px] font-mono text-slate-300 border border-studio-border">+0.5s</button>
+                    <button type="button" data-nudge="-0.5" class="audio-nudge-btn px-1.5 py-0.5 rounded bg-studio-bg hover:bg-slate-800 text-[10px] font-mono text-slate-300 border border-studio-border">-0.5</button>
+                    <button type="button" data-nudge="-0.1" class="audio-nudge-btn px-1.5 py-0.5 rounded bg-studio-bg hover:bg-slate-800 text-[10px] font-mono text-slate-300 border border-studio-border">-0.1</button>
+                    <button type="button" data-nudge="0.1" class="audio-nudge-btn px-1.5 py-0.5 rounded bg-studio-bg hover:bg-slate-800 text-[10px] font-mono text-slate-300 border border-studio-border">+0.1</button>
+                    <button type="button" data-nudge="0.5" class="audio-nudge-btn px-1.5 py-0.5 rounded bg-studio-bg hover:bg-slate-800 text-[10px] font-mono text-slate-300 border border-studio-border">+0.5</button>
                   </div>
                   <input id="audioOffsetNum" type="number" min="0" max="600" step="0.1" value="0" class="w-16 px-1.5 py-0.5 rounded bg-studio-bg border border-studio-border text-[10px] font-mono text-right text-amber-200" />
                 </div>
@@ -474,13 +481,13 @@
 
               <div class="flex flex-col gap-1 p-2 rounded-lg bg-studio-card/70 border border-studio-border">
                 <div class="flex justify-between text-[10px] font-mono">
-                  <span class="text-slate-300 font-semibold">VOLUME &amp; FADE NARASI</span>
+                  <span class="text-slate-300 font-semibold">VOLUME &amp; FADE</span>
                   <span id="audioVolumeVal" class="text-cyan-300 font-bold">100%</span>
                 </div>
                 <input id="audioVolumeSlider" type="range" min="0" max="1.5" step="0.05" value="1" class="w-full" />
                 <div class="flex justify-between text-[10px] font-mono text-slate-400 pt-0.5">
-                  <span>FADE IN: <span id="audioFadeInVal" class="text-indigo-300">0.0s</span></span>
-                  <span>FADE OUT: <span id="audioFadeOutVal" class="text-indigo-300">0.0s</span></span>
+                  <span>IN: <span id="audioFadeInVal" class="text-indigo-300">0.0s</span></span>
+                  <span>OUT: <span id="audioFadeOutVal" class="text-indigo-300">0.0s</span></span>
                 </div>
                 <div class="grid grid-cols-2 gap-1.5">
                   <input id="audioFadeInSlider" type="range" min="0" max="3" step="0.1" value="0" title="Fade In (detik)" class="w-full" />
@@ -490,7 +497,7 @@
 
               <div class="flex flex-col gap-1 p-2 rounded-lg bg-studio-card/70 border border-studio-border">
                 <div class="flex justify-between text-[10px] font-mono">
-                  <span class="text-slate-300 font-semibold">POTONG AWAL AUDIO (TRIM START)</span>
+                  <span class="text-slate-300 font-semibold">TRIM START</span>
                   <span id="audioTrimStartVal" class="text-indigo-300 font-bold">0.00s</span>
                 </div>
                 <input id="audioTrimStartSlider" type="range" min="0" max="10" step="0.05" value="0" class="w-full" />
@@ -498,7 +505,7 @@
 
               <div class="flex flex-col gap-1 p-2 rounded-lg bg-studio-card/70 border border-studio-border">
                 <div class="flex justify-between text-[10px] font-mono">
-                  <span class="text-slate-300 font-semibold">POTONG AKHIR AUDIO (TRIM END)</span>
+                  <span class="text-slate-300 font-semibold">TRIM END</span>
                   <span id="audioTrimEndVal" class="text-indigo-300 font-bold">0.00s</span>
                 </div>
                 <input id="audioTrimEndSlider" type="range" min="0" max="10" step="0.05" value="0" class="w-full" />
@@ -509,14 +516,14 @@
           <textarea
             id="narrationTextInput"
             rows="2"
-            placeholder="Tulis teks narasi di sini (pisahkan per baris atau paragraf untuk tiap scene bila diinginkan)..."
+            placeholder="Tulis teks narasi di sini (pisahkan per baris untuk tiap scene)..."
             class="w-full px-3 py-2 rounded-xl bg-studio-bg border border-studio-border text-xs text-slate-100 focus:outline-none focus:border-amber-400"
           ></textarea>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <div class="flex flex-col gap-1">
               <label for="narrationVoiceSelect" class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Suara / Bahasa</label>
-              <select id="narrationVoiceSelect" class="px-2.5 py-1.5 rounded-lg bg-studio-bg border border-studio-border text-[11px] text-slate-100 focus:outline-none focus:border-amber-400">
+              <select id="narrationVoiceSelect" class="w-full px-2.5 py-1.5 rounded-lg bg-studio-bg border border-studio-border text-[11px] text-slate-100 focus:outline-none focus:border-amber-400">
                 <option value="">Suara Default Browser</option>
               </select>
             </div>
@@ -539,38 +546,38 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2 pt-0.5">
-            <button id="btnPlayNarration" type="button" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition">
+            <button id="btnPlayNarration" type="button" class="flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-[11px] font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition">
               ▶ Putar Narasi
             </button>
-            <button id="btnStopNarration" type="button" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 transition">
+            <button id="btnStopNarration" type="button" class="flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 transition">
               ■ Stop Narasi
             </button>
           </div>
         </div>
       </section>
 
-      <!-- PANEL KANAN: CANVAS PREVIEW & PLAYBACK -->
-      <section id="previewPanel" class="lg:col-span-7 flex flex-col gap-3">
+      <!-- PANEL KANAN (Desktop) / ATAS (Mobile): CANVAS PREVIEW & PLAYBACK -->
+      <section id="previewPanel" class="order-1 lg:order-2 lg:col-span-7 flex flex-col gap-3 min-w-0">
         <div class="flex-1 flex flex-col bg-studio-panel border border-studio-border rounded-2xl overflow-hidden shadow-2xl shadow-black/40">
-          <div class="px-4 py-2.5 border-b border-studio-border bg-studio-card/60 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-2">
-              <button id="btnToggleAlphaQuick" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35 transition">
+          <div class="px-3 sm:px-4 py-2.5 border-b border-studio-border bg-studio-card/60 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <button id="btnToggleAlphaQuick" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] sm:text-[11px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35 transition">
                 <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-                Alpha Transparan
+                Alpha
               </button>
-              <button id="btnToggleGridQuick" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-400 border border-slate-700 hover:text-slate-200 transition">
-                <span>⊞</span> Safe Zone Grid
+              <button id="btnToggleGridQuick" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] sm:text-[11px] font-semibold bg-slate-800 text-slate-400 border border-slate-700 hover:text-slate-200 transition">
+                <span>⊞</span> Safe Zone
               </button>
-              <button id="btnLoopSeamCheck" type="button" title="Lompat bolak-balik antara detik 0.00s dan akhir durasi" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-violet-500/15 hover:bg-violet-500/25 text-violet-300 border border-violet-500/35 transition">
-                <span>⇄</span> Cek Loop Seam
+              <button id="btnLoopSeamCheck" type="button" title="Lompat bolak-balik antara detik 0.00s dan akhir durasi" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] sm:text-[11px] font-semibold bg-violet-500/15 hover:bg-violet-500/25 text-violet-300 border border-violet-500/35 transition">
+                <span>⇄</span> Loop Seam
               </button>
             </div>
-            <span id="previewSpecBadge" class="text-[11px] font-mono text-slate-300 bg-studio-bg px-2.5 py-1 rounded-lg border border-studio-border">
+            <span id="previewSpecBadge" class="text-[10.5px] sm:text-[11px] font-mono text-slate-300 bg-studio-bg px-2.5 py-1 rounded-lg border border-studio-border whitespace-nowrap">
               1920×1080 • 30fps • 16:9
             </span>
           </div>
 
-          <div id="canvasStage" class="flex-1 checkerboard-bg p-3 sm:p-5 flex items-center justify-center min-h-[260px] sm:min-h-[380px]">
+          <div id="canvasStage" class="flex-1 checkerboard-bg p-2.5 sm:p-5 flex items-center justify-center min-h-[220px] sm:min-h-[320px] lg:min-h-[380px] overflow-hidden">
             <div id="canvasFrame" class="relative w-full max-w-full rounded-xl overflow-hidden shadow-2xl shadow-black/70 border border-studio-border/90 flex items-center justify-center" style="aspect-ratio: 16 / 9;">
               <canvas id="studioCanvas" class="w-full h-full block"></canvas>
               <div id="svgMotionStage" class="hidden pointer-events-none absolute inset-0 w-full h-full flex items-center justify-center"></div>
@@ -585,13 +592,13 @@
               </div>
 
               <div id="watermarkOverlay" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center">
-                <span id="watermarkOverlayText" class="text-white/25 font-bold tracking-[0.25em] text-lg sm:text-2xl rotate-[-12deg] select-none">PREVIEW • MICROSTOCK</span>
+                <span id="watermarkOverlayText" class="text-white/25 font-bold tracking-[0.2em] text-sm sm:text-2xl rotate-[-12deg] select-none text-center px-2">PREVIEW • MICROSTOCK</span>
               </div>
 
-              <div id="renderOverlay" class="hidden absolute inset-0 bg-studio-bg/85 backdrop-blur-sm flex flex-col items-center justify-center gap-3 p-4 text-center z-20">
-                <div class="w-11 h-11 border-4 border-violet-500/25 border-t-violet-400 rounded-full animate-spin"></div>
-                <div id="renderOverlayTitle" class="text-sm font-bold text-white">Merender Frame-by-Frame...</div>
-                <div id="renderOverlayDetail" class="text-xs font-mono text-cyan-300">Frame 0 / 300 (0%)</div>
+              <div id="renderOverlay" class="hidden absolute inset-0 bg-studio-bg/85 backdrop-blur-sm flex flex-col items-center justify-center gap-2.5 sm:gap-3 p-4 text-center z-20">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 border-4 border-violet-500/25 border-t-violet-400 rounded-full animate-spin"></div>
+                <div id="renderOverlayTitle" class="text-xs sm:text-sm font-bold text-white">Merender Frame-by-Frame...</div>
+                <div id="renderOverlayDetail" class="text-[11px] sm:text-xs font-mono text-cyan-300">Frame 0 / 300 (0%)</div>
                 <button id="btnCancelRenderOverlay" type="button" class="mt-1 px-4 py-1.5 rounded-lg text-xs font-semibold bg-rose-500/20 hover:bg-rose-500/35 text-rose-300 border border-rose-500/40 transition">
                   Batal Render
                 </button>
@@ -599,9 +606,9 @@
             </div>
           </div>
 
-          <div class="px-3.5 sm:px-4 py-3 border-t border-studio-border bg-studio-card/80 flex flex-col gap-2.5">
-            <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
-              <button id="btnPlayPause" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold tracking-wide bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white neon-glow-purple transition min-w-[90px]">
+          <div class="px-3 sm:px-4 py-3 border-t border-studio-border bg-studio-card/80 flex flex-col gap-2.5">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
+              <button id="btnPlayPause" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold tracking-wide bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white neon-glow-purple transition min-w-[82px] sm:min-w-[90px]">
                 <svg id="iconPlay" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                 <svg id="iconPause" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"/></svg>
                 <span id="playPauseLabel">PLAY</span>
@@ -613,18 +620,18 @@
                 </svg>
               </button>
 
-              <button id="btnStepBack" type="button" title="Mundur 1 Frame" class="px-2.5 py-2 rounded-xl bg-studio-bg hover:bg-slate-800 text-[11px] font-mono font-semibold text-slate-300 border border-studio-border transition">
+              <button id="btnStepBack" type="button" title="Mundur 1 Frame" class="px-2 sm:px-2.5 py-2 rounded-xl bg-studio-bg hover:bg-slate-800 text-[11px] font-mono font-semibold text-slate-300 border border-studio-border transition">
                 -1F
               </button>
-              <button id="btnStepFwd" type="button" title="Maju 1 Frame" class="px-2.5 py-2 rounded-xl bg-studio-bg hover:bg-slate-800 text-[11px] font-mono font-semibold text-slate-300 border border-studio-border transition">
+              <button id="btnStepFwd" type="button" title="Maju 1 Frame" class="px-2 sm:px-2.5 py-2 rounded-xl bg-studio-bg hover:bg-slate-800 text-[11px] font-mono font-semibold text-slate-300 border border-studio-border transition">
                 +1F
               </button>
 
-              <div class="flex-1 min-w-[140px] flex items-center px-1">
+              <div class="w-full sm:w-auto sm:flex-1 min-w-[140px] flex items-center px-1 order-last sm:order-none pt-1 sm:pt-0">
                 <input id="timelineSlider" type="range" min="0" max="10" step="0.01" value="0" class="w-full" />
               </div>
 
-              <div id="timeDisplay" class="font-mono text-xs font-semibold text-cyan-300 bg-studio-bg border border-studio-border px-2.5 py-1.5 rounded-lg whitespace-nowrap">
+              <div id="timeDisplay" class="ml-auto sm:ml-0 font-mono text-[11px] sm:text-xs font-semibold text-cyan-300 bg-studio-bg border border-studio-border px-2 sm:px-2.5 py-1.5 rounded-lg whitespace-nowrap">
                 0.00s / 10.00s
               </div>
             </div>
@@ -634,35 +641,35 @@
     </div>
 
     <!-- PANEL BAWAH: ENGINE RENDER -->
-    <section class="bg-studio-panel border border-studio-border rounded-2xl p-4 sm:p-5 shadow-2xl shadow-black/40 flex flex-col gap-4">
+    <section class="bg-studio-panel border border-studio-border rounded-2xl p-3.5 sm:p-5 shadow-2xl shadow-black/40 flex flex-col gap-3.5 sm:gap-4">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3.5 border-b border-studio-border">
         <div>
           <h2 class="text-sm sm:text-base font-extrabold tracking-wide text-indigo-300 flex items-center gap-2">
             <span>✦</span>
             <span id="engineTitle">ENGINE RENDER: TURBO OFFLINE</span>
           </h2>
-          <p id="engineDesc" class="text-xs text-slate-400 mt-0.5">
+          <p id="engineDesc" class="text-[11px] sm:text-xs text-slate-400 mt-0.5">
             Render step frame-by-frame — sangat cepat, anti lag &amp; bebas error "Codec reclaimed due to inactivity".
           </p>
         </div>
 
-        <div class="inline-flex items-center p-1 rounded-xl bg-studio-bg border border-studio-border self-start md:self-auto">
-          <button type="button" data-mode="turbo" class="engine-mode-btn px-3.5 py-1.5 rounded-lg text-[11px] font-bold tracking-wide bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 neon-glow-cyan transition">
+        <div class="flex flex-wrap items-center p-1 rounded-xl bg-studio-bg border border-studio-border self-start md:self-auto w-full md:w-auto justify-between sm:justify-start">
+          <button type="button" data-mode="turbo" class="engine-mode-btn flex-1 sm:flex-none px-2.5 sm:px-3.5 py-1.5 rounded-lg text-[10.5px] sm:text-[11px] font-bold tracking-wide bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 neon-glow-cyan transition whitespace-nowrap">
             ⚡ TURBO
           </button>
-          <button type="button" data-mode="realtime" class="engine-mode-btn px-3.5 py-1.5 rounded-lg text-[11px] font-bold tracking-wide text-slate-400 hover:text-slate-200 border border-transparent transition">
+          <button type="button" data-mode="realtime" class="engine-mode-btn flex-1 sm:flex-none px-2.5 sm:px-3.5 py-1.5 rounded-lg text-[10.5px] sm:text-[11px] font-bold tracking-wide text-slate-400 hover:text-slate-200 border border-transparent transition whitespace-nowrap">
             ↻ REAL-TIME
           </button>
-          <button type="button" data-mode="compat" class="engine-mode-btn px-3.5 py-1.5 rounded-lg text-[11px] font-bold tracking-wide text-slate-400 hover:text-slate-200 border border-transparent transition">
+          <button type="button" data-mode="compat" class="engine-mode-btn flex-1 sm:flex-none px-2.5 sm:px-3.5 py-1.5 rounded-lg text-[10.5px] sm:text-[11px] font-bold tracking-wide text-slate-400 hover:text-slate-200 border border-transparent transition whitespace-nowrap">
             ◎ COMPAT
           </button>
         </div>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
         <div class="flex flex-col gap-1">
           <label for="resolutionSelect" class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Resolusi</label>
-          <select id="resolutionSelect" class="px-3 py-2 rounded-xl bg-studio-bg border border-studio-border text-xs font-medium text-slate-100 focus:outline-none focus:border-violet-500">
+          <select id="resolutionSelect" class="w-full px-2.5 sm:px-3 py-2 rounded-xl bg-studio-bg border border-studio-border text-xs font-medium text-slate-100 focus:outline-none focus:border-violet-500">
             <option value="720">720p HD</option>
             <option value="1080" selected>1080p Full HD</option>
             <option value="1440">2K (1440p)</option>
@@ -671,7 +678,7 @@
         </div>
         <div class="flex flex-col gap-1">
           <label for="ratioSelect" class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Rasio Aspek</label>
-          <select id="ratioSelect" class="px-3 py-2 rounded-xl bg-studio-bg border border-studio-border text-xs font-medium text-slate-100 focus:outline-none focus:border-violet-500">
+          <select id="ratioSelect" class="w-full px-2.5 sm:px-3 py-2 rounded-xl bg-studio-bg border border-studio-border text-xs font-medium text-slate-100 focus:outline-none focus:border-violet-500">
             <option value="16:9" selected>16:9 (Landscape)</option>
             <option value="9:16">9:16 (Vertikal)</option>
             <option value="1:1">1:1 (Square)</option>
@@ -679,7 +686,7 @@
         </div>
         <div class="flex flex-col gap-1">
           <label for="fpsSelect" class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Frame Rate</label>
-          <select id="fpsSelect" class="px-3 py-2 rounded-xl bg-studio-bg border border-studio-border text-xs font-mono text-slate-100 focus:outline-none focus:border-violet-500">
+          <select id="fpsSelect" class="w-full px-2.5 sm:px-3 py-2 rounded-xl bg-studio-bg border border-studio-border text-xs font-mono text-slate-100 focus:outline-none focus:border-violet-500">
             <option value="24">24 FPS</option>
             <option value="30" selected>30 FPS</option>
             <option value="60">60 FPS</option>
@@ -687,40 +694,40 @@
         </div>
         <div class="flex flex-col gap-1">
           <label for="durationInput" class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Durasi (detik)</label>
-          <input id="durationInput" type="number" min="0.5" max="600" step="0.5" value="10" class="px-3 py-2 rounded-xl bg-studio-bg border border-studio-border text-xs font-mono text-slate-100 focus:outline-none focus:border-violet-500" />
+          <input id="durationInput" type="number" min="0.5" max="600" step="0.5" value="10" class="w-full px-2.5 sm:px-3 py-2 rounded-xl bg-studio-bg border border-studio-border text-xs font-mono text-slate-100 focus:outline-none focus:border-violet-500" />
         </div>
       </div>
 
-      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pt-1">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs font-semibold text-slate-400 mr-1">Format:</span>
-          <button type="button" data-format="alpha" class="format-btn px-3.5 py-2 rounded-xl text-[11px] font-bold tracking-wide bg-studio-bg text-slate-300 border border-studio-border hover:border-slate-600 transition">
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 sm:gap-4 pt-1">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <span class="text-xs font-semibold text-slate-400 mr-1 w-full sm:w-auto">Format:</span>
+          <button type="button" data-format="alpha" class="format-btn flex-1 sm:flex-none px-3 sm:px-3.5 py-2 rounded-xl text-[10.5px] sm:text-[11px] font-bold tracking-wide bg-studio-bg text-slate-300 border border-studio-border hover:border-slate-600 transition whitespace-nowrap">
             MOV + ALPHA
           </button>
-          <button type="button" data-format="mp4" class="format-btn px-3.5 py-2 rounded-xl text-[11px] font-bold tracking-wide bg-gradient-to-r from-indigo-600 to-violet-600 text-white border border-indigo-400/50 neon-glow-purple transition">
+          <button type="button" data-format="mp4" class="format-btn flex-1 sm:flex-none px-3 sm:px-3.5 py-2 rounded-xl text-[10.5px] sm:text-[11px] font-bold tracking-wide bg-gradient-to-r from-indigo-600 to-violet-600 text-white border border-indigo-400/50 neon-glow-purple transition whitespace-nowrap">
             MP4 ★ UNIVERSAL
           </button>
-          <button type="button" data-format="pngzip" class="format-btn px-3.5 py-2 rounded-xl text-[11px] font-bold tracking-wide bg-teal-500/10 text-teal-300 border border-teal-500/35 hover:bg-teal-500/20 transition">
+          <button type="button" data-format="pngzip" class="format-btn flex-1 sm:flex-none px-3 sm:px-3.5 py-2 rounded-xl text-[10.5px] sm:text-[11px] font-bold tracking-wide bg-teal-500/10 text-teal-300 border border-teal-500/35 hover:bg-teal-500/20 transition whitespace-nowrap">
             PNG SEQ (ZIP)
           </button>
-          <span id="formatMetaNote" class="text-[11px] font-mono text-slate-400 ml-1">(1920×1080 • 30fps • 16:9)</span>
+          <span id="formatMetaNote" class="text-[11px] font-mono text-slate-400 w-full sm:w-auto sm:ml-1">(1920×1080 • 30fps • 16:9)</span>
         </div>
 
-        <div class="flex items-center gap-2">
-          <button id="btnCancelRender" type="button" class="hidden px-4 py-3 rounded-xl text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/40 transition">
+        <div class="flex items-center gap-2 w-full xl:w-auto">
+          <button id="btnCancelRender" type="button" class="hidden px-4 py-3 rounded-xl text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/40 transition shrink-0">
             Batal
           </button>
-          <button id="btnStartRender" type="button" class="flex-1 xl:flex-none px-6 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-600 hover:from-indigo-500 hover:to-violet-500 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold text-xs sm:text-sm tracking-wide neon-glow-purple flex items-center justify-center gap-2 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <button id="btnStartRender" type="button" class="flex-1 xl:flex-none px-4 sm:px-6 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-600 hover:from-indigo-500 hover:to-violet-500 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold text-xs sm:text-sm tracking-wide neon-glow-purple flex items-center justify-center gap-2 transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
             </svg>
-            <span id="startRenderLabel">MULAI RENDER MP4 (TURBO)</span>
+            <span id="startRenderLabel" class="truncate">MULAI RENDER MP4 (TURBO)</span>
           </button>
         </div>
       </div>
 
       <div id="progressBarBox" class="hidden flex-col gap-1.5 pt-2">
-        <div class="flex items-center justify-between text-xs font-mono">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
           <span id="progressStatusText" class="text-cyan-300">Menyiapkan render...</span>
           <span id="progressPercentText" class="text-slate-200 font-semibold">0%</span>
         </div>
@@ -730,8 +737,8 @@
       </div>
 
       <div id="toastBox" class="hidden rounded-xl px-4 py-2.5 text-xs border flex items-center justify-between gap-3">
-        <span id="toastText"></span>
-        <button type="button" onclick="document.getElementById('toastBox').classList.add('hidden')" class="text-slate-400 hover:text-white">✕</button>
+        <span id="toastText" class="break-words"></span>
+        <button type="button" onclick="document.getElementById('toastBox').classList.add('hidden')" class="text-slate-400 hover:text-white shrink-0">✕</button>
       </div>
     </section>
   </main>
@@ -819,13 +826,11 @@
 
     function extractCodeRatio(code) {
       if (!code) return null;
-
       const ratioPairMatch = code.match(/\b(?:ratioW|ratio_w|aspectW)\s*[:=]\s*(\d+(?:\.\d+)?)\b[\s\S]{0,80}?\b(?:ratioH|ratio_h|aspectH)\s*[:=]\s*(\d+(?:\.\d+)?)\b/i);
       if (ratioPairMatch) {
         const norm = normalizeSupportedRatio(`${ratioPairMatch[1]}:${ratioPairMatch[2]}`);
         if (norm) return norm;
       }
-
       const explicitPatterns = [
         /(?:const|let|var)\s+(?:aspectRatio|aspect_ratio|ratio|rasio|aspect|videoRatio|canvasRatio|orientation)\s*=\s*['"`]([^'"`]+)['"`]/i,
         /\b(?:aspectRatio|aspect_ratio|ratio|rasio|aspect|videoRatio|canvasRatio|orientation)\s*[:=]\s*['"`]([^'"`]+)['"`]/i,
@@ -838,16 +843,9 @@
           if (norm) return norm;
         }
       }
-
-      if (/\b(?:const|let|var)\s+(?:isPortrait|isVertical|portraitMode|verticalMode)\s*=\s*true\b/i.test(code)) {
-        return '9:16';
-      }
-      if (/\b(?:const|let|var)\s+(?:isSquare|squareMode)\s*=\s*true\b/i.test(code)) {
-        return '1:1';
-      }
-      if (/\b(?:const|let|var)\s+(?:isLandscape|landscapeMode)\s*=\s*true\b/i.test(code)) {
-        return '16:9';
-      }
+      if (/\b(?:const|let|var)\s+(?:isPortrait|isVertical|portraitMode|verticalMode)\s*=\s*true\b/i.test(code)) return '9:16';
+      if (/\b(?:const|let|var)\s+(?:isSquare|squareMode)\s*=\s*true\b/i.test(code)) return '1:1';
+      if (/\b(?:const|let|var)\s+(?:isLandscape|landscapeMode)\s*=\s*true\b/i.test(code)) return '16:9';
 
       const commentMatches = code.match(/(?:\/\/[^\n]*|\/\*[\s\S]*?\*\/)/g) || [];
       for (const c of commentMatches) {
@@ -862,7 +860,6 @@
           if (/\b(square|persegi)\b/i.test(c)) return '1:1';
         }
       }
-
       const dimDivMatches = [...code.matchAll(/\b(\d{3,4})\s*\/\s*(\d{3,4})\b/g)];
       for (const dm of dimDivMatches) {
         const a = parseInt(dm[1], 10);
@@ -874,7 +871,6 @@
           if (Math.abs(r - 1) < 0.05) return '1:1';
         }
       }
-
       return null;
     }
 
@@ -969,9 +965,7 @@
         try {
           await navigator.clipboard.writeText(text);
           return true;
-        } catch {
-          // Lanjut ke fallback execCommand
-        }
+        } catch {}
       }
       try {
         const helper = document.createElement('textarea');
@@ -995,14 +989,14 @@
 
     function setLog(msg, isError = false, isNeutral = false) {
       if (isNeutral) {
-        codeLogBox.className = 'px-3.5 py-2 border-t border-studio-border bg-studio-card/50 text-[11px] font-mono text-slate-400 flex items-start gap-2 max-h-24 overflow-y-auto';
+        codeLogBox.className = 'px-3 sm:px-3.5 py-2 border-t border-studio-border bg-studio-card/50 text-[10.5px] sm:text-[11px] font-mono text-slate-400 flex items-start gap-2 max-h-24 overflow-y-auto';
         codeLogIcon.textContent = '•';
         codeLogText.textContent = msg;
         return;
       }
       codeLogBox.className = isError
-        ? 'px-3.5 py-2 border-t border-rose-500/30 bg-rose-950/40 text-[11px] font-mono text-rose-300 flex items-start gap-2 max-h-24 overflow-y-auto'
-        : 'px-3.5 py-2 border-t border-studio-border bg-studio-card/50 text-[11px] font-mono text-emerald-300 flex items-start gap-2 max-h-24 overflow-y-auto';
+        ? 'px-3 sm:px-3.5 py-2 border-t border-rose-500/30 bg-rose-950/40 text-[10.5px] sm:text-[11px] font-mono text-rose-300 flex items-start gap-2 max-h-24 overflow-y-auto'
+        : 'px-3 sm:px-3.5 py-2 border-t border-studio-border bg-studio-card/50 text-[10.5px] sm:text-[11px] font-mono text-emerald-300 flex items-start gap-2 max-h-24 overflow-y-auto';
       codeLogIcon.textContent = isError ? '✕' : '✓';
       codeLogText.textContent = msg;
     }
@@ -1014,9 +1008,7 @@
         rose: 'bg-rose-500/10 text-rose-300 border-rose-500/30',
         cyan: 'bg-cyan-500/10 text-cyan-300 border-cyan-500/30',
       };
-      const dot = {
-        emerald: 'bg-emerald-400', amber: 'bg-amber-400', rose: 'bg-rose-400', cyan: 'bg-cyan-400'
-      };
+      const dot = { emerald: 'bg-emerald-400', amber: 'bg-amber-400', rose: 'bg-rose-400', cyan: 'bg-cyan-400' };
       topStatusDot.className = `inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-mono border ${map[color]}`;
       topStatusDot.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${dot[color]} animate-pulse"></span> ${label}`;
     }
@@ -1038,7 +1030,11 @@
       const ratio = ratioSelect.value;
       const [rw, rh] = ratio.split(':');
       canvasFrame.style.aspectRatio = `${rw} / ${rh}`;
-      canvasFrame.style.maxWidth = ratio === '9:16' ? '320px' : ratio === '1:1' ? '440px' : '100%';
+      canvasFrame.style.maxWidth = ratio === '9:16'
+        ? 'min(320px, 100%)'
+        : ratio === '1:1'
+        ? 'min(440px, 100%)'
+        : '100%';
       const specText = `${w}×${h} • ${fps}fps • ${ratio}`;
       previewSpecBadge.textContent = specText;
       formatMetaNote.textContent = `(${specText})`;
@@ -1081,7 +1077,6 @@
       checkDuration.innerHTML = codeRequestedDuration
         ? `<span>●</span> durasi kode: ${dur}s (render ikut ${dur}s)`
         : `<span>●</span> durasi: ${dur}s`;
-
       if (codeRequestedRatio) {
         checkRatio.classList.remove('hidden');
         checkRatio.innerHTML = `<span>●</span> rasio kode: ${codeRequestedRatio} (render ikut ${ratioSelect.value})`;
@@ -1089,7 +1084,6 @@
         checkRatio.classList.add('hidden');
         checkRatio.innerHTML = '';
       }
-
       sceneIndicator.classList.remove('hidden');
       sceneIndicator.textContent = `Scene ${sceneNum} / ${sc}`;
     }
@@ -1144,13 +1138,11 @@
       if (codeRequestedDuration) {
         syncRenderDurationFromPreview(codeRequestedDuration);
       }
-
       codeRequestedRatio = extractCodeRatio(code);
       let ratioChanged = false;
       if (codeRequestedRatio) {
         ratioChanged = syncRatioFromCode(codeRequestedRatio);
       }
-
       validateCodeIndicators(code);
       try {
         const compiled = new Function(`
@@ -1172,7 +1164,6 @@
             null;
           return { draw, __detectedRatio };
         `)();
-
         const fn = compiled.draw;
         if (!codeRequestedRatio && compiled.__detectedRatio) {
           const normFromEval = normalizeSupportedRatio(compiled.__detectedRatio);
@@ -1181,7 +1172,6 @@
             ratioChanged = syncRatioFromCode(normFromEval);
           }
         }
-
         userDrawFn = fn;
         syncRuntimeIndicators();
         ctx.save();
@@ -1194,7 +1184,6 @@
           syncPlayPauseUI();
         }
         updateTimeUI();
-
         const notes = [];
         if (codeRequestedDuration) notes.push(`durasi ${codeRequestedDuration}s`);
         if (codeRequestedRatio) notes.push(`rasio ${ratioSelect.value}${ratioChanged ? ' otomatis diset' : ' aktif'}`);
@@ -1222,8 +1211,8 @@
 
     function setSvgLog(msg, isError = false) {
       svgLogBox.className = isError
-        ? 'px-3 py-2 rounded-xl border border-rose-500/35 bg-rose-950/40 text-[11px] font-mono text-rose-300 flex items-start gap-2'
-        : 'px-3 py-2 rounded-xl border border-studio-border bg-studio-card/50 text-[11px] font-mono text-emerald-300 flex items-start gap-2';
+        ? 'px-3 py-2 rounded-xl border border-rose-500/35 bg-rose-950/40 text-[10.5px] sm:text-[11px] font-mono text-rose-300 flex items-start gap-2'
+        : 'px-3 py-2 rounded-xl border border-studio-border bg-studio-card/50 text-[10.5px] sm:text-[11px] font-mono text-emerald-300 flex items-start gap-2';
       svgLogIcon.textContent = isError ? '✕' : '✓';
       svgLogText.textContent = msg;
     }
@@ -1297,10 +1286,8 @@
         setSvgLog('Editor SVG kosong. Tempel kode SVG atau fungsi drawSvg(svg, time, width, height).');
         return false;
       }
-
       const hasSvgTag = /<svg[\s>]/i.test(raw);
       const hasDrawSvg = /function\s+drawSvg\s*\(/.test(raw);
-
       try {
         if (hasDrawSvg) {
           customSvgMarkup = hasSvgTag ? raw.slice(raw.indexOf('<svg')) : '';
@@ -1331,17 +1318,14 @@
         } else {
           throw new Error("Sertakan tag <svg>...</svg> atau fungsi drawSvg(svg, time, width, height).");
         }
-
         codeRequestedDuration = extractCodeDuration(raw);
         if (codeRequestedDuration) {
           syncRenderDurationFromPreview(codeRequestedDuration);
         }
-
         codeRequestedRatio = extractCodeRatio(raw);
         if (codeRequestedRatio) {
           syncRatioFromCode(codeRequestedRatio);
         }
-
         const svgEl = ensureSvgElementInStage();
         userSvgDrawFn(svgEl, currentTime, canvasWidth, canvasHeight);
         syncSvgToCanvasImage(svgEl, img => {
@@ -1400,7 +1384,6 @@
         }
         return;
       }
-
       if (!userDrawFn) {
         ctx.clearRect(0, 0, canvasWidth, canvasHeight);
         return;
@@ -1451,29 +1434,19 @@
       const rawTema = (document.getElementById('promptDescInput').value || '').trim() || 'Visualisasi Motion & Proses Interaktif Modern';
 
       syncRenderDurationFromPreview(dur);
-
-      if (ratioSelect.value !== ratio) {
-        ratioSelect.value = ratio;
-      }
+      if (ratioSelect.value !== ratio) ratioSelect.value = ratio;
       const resMap = {
         '720p (HD)': '720',
         '1080p (Full HD)': '1080',
         '2K (1440p QHD)': '1440',
         '4K (2160p Ultra HD)': '2160'
       };
-      if (resMap[res] && resolutionSelect.value !== resMap[res]) {
-        resolutionSelect.value = resMap[res];
-      }
+      if (resMap[res] && resolutionSelect.value !== resMap[res]) resolutionSelect.value = resMap[res];
       applyCanvasSpecs();
 
-      const refCanvasByRatio = {
-        '16:9': '1920x1080',
-        '9:16': '1080x1920',
-        '1:1': '1080x1080'
-      };
+      const refCanvasByRatio = { '16:9': '1920x1080', '9:16': '1080x1920', '1:1': '1080x1080' };
       const refSize = refCanvasByRatio[ratio] || '1920x1080';
       const [refW, refH] = refSize.split('x');
-
       const eachSceneSec = dur / sceneCount;
       const eachSceneLabel = formatNumId(Number(eachSceneSec.toFixed(2)));
       const durLabel = formatNumId(dur);
@@ -1482,7 +1455,6 @@
       const introEnd = formatNumId(introEndNum);
       const mainEnd = formatNumId(endingStartNum);
       const transLabel = formatNumId(Number(Math.min(0.5, eachSceneSec * 0.18).toFixed(2)));
-
       const sceneRuleLine = sceneCount === 1
         ? 'Jika jumlah scene hanya 1, jangan memaksa pergantian scene. Buat satu visual utama yang tetap hidup sepanjang durasi.'
         : `${sceneCount} scene dalam ${durLabel} detik: setiap scene ±${eachSceneLabel} detik, transisi antar scene ±${transLabel} detik.`;
@@ -1731,12 +1703,7 @@
         const buf = new Uint8Array(await blob.arrayBuffer());
         const num = String(i + 1).padStart(4, '0');
         files.push({ name: `frame_${num}.png`, data: buf });
-
-        if (renderMode === 'compat') {
-          await new Promise(r => setTimeout(r, 12));
-        } else {
-          await new Promise(r => setTimeout(r, 0));
-        }
+        await new Promise(r => setTimeout(r, renderMode === 'compat' ? 12 : 0));
       }
 
       progressStatusText.textContent = 'Mengemas arsip ZIP...';
@@ -1759,6 +1726,7 @@
       syncRenderDurationFromPreview(expDur);
       const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
       const totalFrames = Math.max(1, Math.round(expDur * fps));
+      const targetMs = expDur * 1000;
       const stream = studioCanvas.captureStream(renderMode === 'realtime' ? fps : 0);
       const track = stream.getVideoTracks()[0];
       const chunks = [];
@@ -1768,23 +1736,25 @@
         videoBitsPerSecond: canvasWidth >= 2160 ? 16_000_000 : canvasWidth >= 1920 ? 8_000_000 : 5_000_000
       });
 
-      recorder.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+      recorder.ondataavailable = e => {
+        if (e.data && e.data.size > 0) chunks.push(e.data);
+      };
       const stopped = new Promise(resolve => { recorder.onstop = resolve; });
 
-      recorder.start();
+      recorder.start(200);
+      const startMs = performance.now();
 
       if (renderMode === 'realtime') {
         renderOverlayTitle.textContent = `Merender Real-Time (${expDur}s)...`;
-        const start = performance.now();
-        const targetMs = expDur * 1000;
         await new Promise(resolve => {
           function tick(now) {
             if (cancelRequested) { resolve(); return; }
-            const elapsed = Math.min(now - start, targetMs);
-            currentTime = elapsed / 1000;
+            const elapsed = Math.min(now - startMs, targetMs);
+            const progress = targetMs > 0 ? elapsed / targetMs : 1;
+            currentTime = Math.min(expDur, progress * expDur);
             renderFrame(currentTime);
             updateTimeUI();
-            const f = Math.min(totalFrames, Math.round(currentTime * fps));
+            const f = Math.min(totalFrames, Math.max(1, Math.round(progress * totalFrames)));
             updateProgress(f, totalFrames, 'Real-Time Stream');
             if (elapsed < targetMs) requestAnimationFrame(tick);
             else resolve();
@@ -1795,23 +1765,43 @@
         renderOverlayTitle.textContent = renderMode === 'turbo'
           ? `Merender Mode TURBO (${expDur}s)...`
           : `Merender Mode COMPAT (${expDur}s)...`;
-        const delayMs = renderMode === 'compat' ? 28 : 4;
-        for (let i = 0; i < totalFrames; i++) {
-          if (cancelRequested) break;
-          const t = i / fps;
+
+        const minStepPauseMs = renderMode === 'compat' ? 16 : 2;
+        while (!cancelRequested) {
+          const now = performance.now();
+          const elapsed = now - startMs;
+          if (elapsed >= targetMs) break;
+
+          const progress = Math.min(1, elapsed / targetMs);
+          const t = Math.min(expDur, progress * expDur);
           currentTime = t;
           renderFrame(t);
           updateTimeUI();
-          if (track && typeof track.requestFrame === 'function') {
-            track.requestFrame();
-          }
-          updateProgress(i + 1, totalFrames, renderMode === 'turbo' ? 'Turbo Step' : 'Compat Step');
-          await new Promise(r => setTimeout(r, delayMs));
+
+          if (track && typeof track.requestFrame === 'function') track.requestFrame();
+          const estFrame = Math.min(totalFrames, Math.max(1, Math.round(progress * totalFrames)));
+          updateProgress(estFrame, totalFrames, renderMode === 'turbo' ? 'Turbo Step' : 'Compat Step');
+
+          const remainingMs = targetMs - (performance.now() - startMs);
+          if (remainingMs <= 0) break;
+          await new Promise(r => setTimeout(r, Math.min(minStepPauseMs, remainingMs)));
+        }
+
+        if (!cancelRequested) {
+          currentTime = expDur;
+          renderFrame(expDur);
+          updateTimeUI();
+          if (track && typeof track.requestFrame === 'function') track.requestFrame();
+          await new Promise(r => setTimeout(r, 40));
         }
       }
 
-      recorder.stop();
+      if (recorder.state !== 'inactive') {
+        try { recorder.requestData(); } catch {}
+        recorder.stop();
+      }
       await stopped;
+      stream.getTracks().forEach(t => t.stop());
 
       if (cancelRequested) {
         showToast('Render dibatalkan oleh pengguna.', 'info');
@@ -1821,7 +1811,7 @@
 
       const blob = new Blob(chunks, { type: mimeType });
       downloadBlob(blob, `motion-studio-${canvasWidth}x${canvasHeight}-${expDur}s-${fps}fps.${ext}`);
-      showToast(`Video (${ext.toUpperCase()}, ${expDur}s) berhasil dirender & diunduh!`, 'success');
+      showToast(`Video (${ext.toUpperCase()}, target ${expDur}s) berhasil dirender & diunduh!`, 'success');
       setRenderUIState(false);
     }
 
@@ -1849,19 +1839,12 @@
       syncRenderDurationFromPreview(syncedDur);
       cancelRequested = false;
       setRenderUIState(true);
-      if (outputFormat === 'pngzip') {
-        await runPngZipRender();
-      } else {
-        await runVideoRender();
-      }
+      if (outputFormat === 'pngzip') await runPngZipRender();
+      else await runVideoRender();
     }
 
     function loadPresetsFromStorage() {
-      try {
-        return JSON.parse(localStorage.getItem(PRESETS_KEY) || '{}');
-      } catch {
-        return {};
-      }
+      try { return JSON.parse(localStorage.getItem(PRESETS_KEY) || '{}'); } catch { return {}; }
     }
 
     function refreshPresetDropdown() {
@@ -1920,21 +1903,12 @@
     let importedAudioName = '';
     let importedAudioDuration = 0;
 
-    let audioLayout = {
-      offset: 0,
-      trimStart: 0,
-      trimEnd: 0,
-      volume: 1,
-      fadeIn: 0,
-      fadeOut: 0
-    };
+    let audioLayout = { offset: 0, trimStart: 0, trimEnd: 0, volume: 1, fadeIn: 0, fadeOut: 0 };
 
     function getEffectiveAudioBounds() {
       const rawDur = importedAudioDuration || 0;
       const startTrim = Math.min(Math.max(0, audioLayout.trimStart), Math.max(0, rawDur - 0.05));
-      const endTrim = audioLayout.trimEnd > startTrim
-        ? Math.min(rawDur, audioLayout.trimEnd)
-        : rawDur;
+      const endTrim = audioLayout.trimEnd > startTrim ? Math.min(rawDur, audioLayout.trimEnd) : rawDur;
       const clipDur = Math.max(0, endTrim - startTrim);
       const videoStart = Math.max(0, audioLayout.offset);
       const videoEnd = Math.min(getPreviewDuration(), videoStart + clipDur);
@@ -1947,15 +1921,11 @@
       let gain = audioLayout.volume;
       if (audioLayout.fadeIn > 0) {
         const elapsedInClip = vidTime - videoStart;
-        if (elapsedInClip < audioLayout.fadeIn) {
-          gain *= Math.max(0, Math.min(1, elapsedInClip / audioLayout.fadeIn));
-        }
+        if (elapsedInClip < audioLayout.fadeIn) gain *= Math.max(0, Math.min(1, elapsedInClip / audioLayout.fadeIn));
       }
       if (audioLayout.fadeOut > 0) {
         const remainingInClip = videoEnd - vidTime;
-        if (remainingInClip < audioLayout.fadeOut) {
-          gain *= Math.max(0, Math.min(1, remainingInClip / audioLayout.fadeOut));
-        }
+        if (remainingInClip < audioLayout.fadeOut) gain *= Math.max(0, Math.min(1, remainingInClip / audioLayout.fadeOut));
       }
       return Math.max(0, Math.min(1, gain));
     }
@@ -1996,10 +1966,8 @@
         audioClipBlock.classList.add('hidden');
         return;
       }
-
-      audioLayoutSummary.textContent = `Mulai: ${videoStart.toFixed(2)}s • Potong: ${startTrim.toFixed(2)}s–${endTrim.toFixed(2)}s • Durasi klip: ${clipDur.toFixed(2)}s`;
-      layoutActiveRangeLabel.textContent = `Posisi aktif: ${videoStart.toFixed(2)}s – ${videoEnd.toFixed(2)}s`;
-
+      audioLayoutSummary.textContent = `Mulai: ${videoStart.toFixed(2)}s • Potong: ${startTrim.toFixed(2)}s–${endTrim.toFixed(2)}s • Klip: ${clipDur.toFixed(2)}s`;
+      layoutActiveRangeLabel.textContent = `Aktif: ${videoStart.toFixed(2)}s – ${videoEnd.toFixed(2)}s`;
       const leftPct = Math.min(100, Math.max(0, (videoStart / pDur) * 100));
       const widthPct = Math.min(100 - leftPct, Math.max(2, ((videoEnd - videoStart) / pDur) * 100));
       audioClipBlock.classList.remove('hidden');
@@ -2014,29 +1982,22 @@
         if (!audioEl.paused) audioEl.pause();
         return false;
       }
-
       const { startTrim, endTrim, videoStart, videoEnd } = getEffectiveAudioBounds();
       const insideWindow = vidTime >= videoStart && vidTime < videoEnd;
-
       if (!insideWindow) {
         if (!audioEl.paused) audioEl.pause();
         return false;
       }
-
       const targetAudioTime = startTrim + (vidTime - videoStart);
       if (Math.abs((audioEl.currentTime || 0) - targetAudioTime) > 0.14) {
         try {
           audioEl.currentTime = Math.min(Math.max(startTrim, targetAudioTime), Math.max(startTrim, endTrim - 0.02));
         } catch {}
       }
-
       audioEl.volume = computeAudioGainAtVideoTime(vidTime);
-
       if (shouldPlay && isPlaying) {
         setNarrationBadge('AUDIO SINKRON', true);
-        if (audioEl.paused) {
-          audioEl.play().catch(() => {});
-        }
+        if (audioEl.paused) audioEl.play().catch(() => {});
       } else if (!audioEl.paused) {
         audioEl.pause();
       }
@@ -2066,12 +2027,8 @@
 
     function stopNarration() {
       lastSpokenSceneKey = '';
-      if (!audioEl.paused) {
-        try { audioEl.pause(); } catch {}
-      }
-      if ('speechSynthesis' in window) {
-        try { window.speechSynthesis.cancel(); } catch {}
-      }
+      if (!audioEl.paused) try { audioEl.pause(); } catch {}
+      if ('speechSynthesis' in window) try { window.speechSynthesis.cancel(); } catch {}
       setNarrationBadge('STOP', false);
     }
 
@@ -2107,8 +2064,7 @@
       const sc = getConfiguredSceneCount();
       const dur = getPreviewDuration();
       const sceneNum = Math.min(sc, Math.floor(((currentTime % dur) / dur) * sc) + 1);
-      const lineIdx = Math.min(lines.length - 1, sceneNum - 1);
-      return lines[lineIdx];
+      return lines[Math.min(lines.length - 1, sceneNum - 1)];
     }
 
     function maybeSpeakForCurrentTime() {
@@ -2139,71 +2095,42 @@
       document.getElementById('promptDrawerSection').classList.add('hidden');
     });
     document.getElementById('btnGeneratePromptNow').addEventListener('click', () => {
-      const out = document.getElementById('generatedPromptOutput');
-      out.value = buildPromptText();
+      document.getElementById('generatedPromptOutput').value = buildPromptText();
       showToast(`Prompt dibuat • Durasi ${getEffectiveRenderDuration()}s • Rasio ${ratioSelect.value}!`, 'success');
     });
     document.getElementById('btnCopyGeneratedPrompt').addEventListener('click', async () => {
       const out = document.getElementById('generatedPromptOutput');
       const text = out.value.trim();
-      if (!text) {
-        showToast('Klik "Buat Prompt Sekarang" terlebih dahulu.', 'info');
-        return;
-      }
+      if (!text) { showToast('Klik "Buat Prompt Sekarang" terlebih dahulu.', 'info'); return; }
       const ok = await copyTextToClipboard(text);
-      if (ok) {
-        showToast('Prompt berhasil disalin ke clipboard!', 'success');
-      } else {
-        out.focus();
-        out.select();
-        showToast('Clipboard diblokir browser. Tekan Ctrl+C untuk menyalin prompt yang sudah diblok.', 'info');
-      }
+      if (ok) showToast('Prompt berhasil disalin ke clipboard!', 'success');
+      else { out.focus(); out.select(); showToast('Clipboard diblokir browser. Tekan Ctrl+C.', 'info'); }
     });
     document.getElementById('btnSendPromptToEditor').addEventListener('click', () => {
       const text = document.getElementById('generatedPromptOutput').value.trim();
-      if (!text) {
-        showToast('Belum ada prompt yang dibuat.', 'info');
-        return;
-      }
+      if (!text) { showToast('Belum ada prompt yang dibuat.', 'info'); return; }
       codeEditor.value = text.split('\n').map(line => `// ${line}`).join('\n');
       showToast('Draft prompt ditaruh ke editor sebagai komentar.', 'info');
     });
     document.getElementById('promptSceneInput').addEventListener('change', updateTimeUI);
     document.getElementById('promptSceneInput').addEventListener('input', updateTimeUI);
-    promptRatioSelect.addEventListener('change', (e) => {
+    promptRatioSelect.addEventListener('change', e => {
       codeRequestedRatio = null;
       ratioSelect.value = e.target.value;
       applyCanvasSpecs();
     });
-    document.getElementById('promptResSelect').addEventListener('change', (e) => {
-      const map = {
-        '720p (HD)': '720',
-        '1080p (Full HD)': '1080',
-        '2K (1440p QHD)': '1440',
-        '4K (2160p Ultra HD)': '2160'
-      };
-      if (map[e.target.value]) {
-        resolutionSelect.value = map[e.target.value];
-        applyCanvasSpecs();
-      }
+    document.getElementById('promptResSelect').addEventListener('change', e => {
+      const map = { '720p (HD)': '720', '1080p (Full HD)': '1080', '2K (1440p QHD)': '1440', '4K (2160p Ultra HD)': '2160' };
+      if (map[e.target.value]) { resolutionSelect.value = map[e.target.value]; applyCanvasSpecs(); }
     });
-
     promptDurInput.addEventListener('input', () => {
       const val = clampDuration(promptDurInput.value);
-      if (val) {
-        codeRequestedDuration = null;
-        syncRenderDurationFromPreview(val);
-      }
+      if (val) { codeRequestedDuration = null; syncRenderDurationFromPreview(val); }
     });
-
     durationInput.addEventListener('input', () => {
       const val = clampDuration(durationInput.value);
-      if (val) {
-        codeRequestedDuration = null;
-        syncRenderDurationFromPreview(val);
-      }
+      if (val) { codeRequestedDuration = null; syncRenderDurationFromPreview(val); }
     });
-
     durationInput.addEventListener('change', () => {
       const val = clampDuration(durationInput.value) || 10;
       codeRequestedDuration = null;
@@ -2215,31 +2142,34 @@
       const panel = document.getElementById('terminalPanel');
       const preview = document.getElementById('previewPanel');
       const label = document.getElementById('toggleTerminalLabel');
+      const labelMob = document.getElementById('toggleTerminalLabelMobile');
       if (terminalVisible) {
         panel.classList.remove('hidden');
         preview.classList.remove('lg:col-span-12');
         preview.classList.add('lg:col-span-7');
-        label.textContent = 'SEMBUNYIKAN TERMINAL';
+        if (label) label.textContent = 'SEMBUNYIKAN TERMINAL';
+        if (labelMob) labelMob.textContent = 'TERMINAL';
       } else {
         panel.classList.add('hidden');
         preview.classList.remove('lg:col-span-7');
         preview.classList.add('lg:col-span-12');
-        label.textContent = 'TAMPILKAN TERMINAL';
+        if (label) label.textContent = 'TAMPILKAN TERMINAL';
+        if (labelMob) labelMob.textContent = 'BUKA';
       }
     });
 
     document.getElementById('tabKodeJs').addEventListener('click', () => {
       document.getElementById('panelKodeJsView').classList.remove('hidden');
       document.getElementById('panelVisualLayerView').classList.add('hidden');
-      document.getElementById('tabKodeJs').className = 'px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 bg-indigo-600/25 text-indigo-200 border border-indigo-500/40 transition';
-      document.getElementById('tabVisualLayer').className = 'px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 text-slate-400 hover:text-slate-200 border border-transparent transition';
+      document.getElementById('tabKodeJs').className = 'flex-1 md:flex-none justify-center px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 bg-indigo-600/25 text-indigo-200 border border-indigo-500/40 transition whitespace-nowrap';
+      document.getElementById('tabVisualLayer').className = 'flex-1 md:flex-none justify-center px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 text-slate-400 hover:text-slate-200 border border-transparent transition whitespace-nowrap';
     });
 
     document.getElementById('tabVisualLayer').addEventListener('click', () => {
       document.getElementById('panelKodeJsView').classList.add('hidden');
       document.getElementById('panelVisualLayerView').classList.remove('hidden');
-      document.getElementById('tabVisualLayer').className = 'px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 bg-indigo-600/25 text-indigo-200 border border-indigo-500/40 transition';
-      document.getElementById('tabKodeJs').className = 'px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 text-slate-400 hover:text-slate-200 border border-transparent transition';
+      document.getElementById('tabVisualLayer').className = 'flex-1 md:flex-none justify-center px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 bg-indigo-600/25 text-indigo-200 border border-indigo-500/40 transition whitespace-nowrap';
+      document.getElementById('tabKodeJs').className = 'flex-1 md:flex-none justify-center px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 text-slate-400 hover:text-slate-200 border border-transparent transition whitespace-nowrap';
     });
 
     function setStudioMode(mode) {
@@ -2253,33 +2183,29 @@
       const panelSvg = document.getElementById('panelSvgMotionView');
 
       if (mode === 'svg') {
-        svgBtn.className = 'px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-wide bg-cyan-400 text-slate-950 flex items-center gap-1.5 transition';
-        canvasBtn.className = 'px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-slate-400 hover:text-slate-200 transition';
+        svgBtn.className = 'px-2.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-wide bg-cyan-400 text-slate-950 flex items-center gap-1.5 transition whitespace-nowrap';
+        canvasBtn.className = 'px-2.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-slate-400 hover:text-slate-200 transition whitespace-nowrap';
         panelKode.classList.add('hidden');
         panelVisual.classList.add('hidden');
         panelSvg.classList.remove('hidden');
         panelSvg.classList.add('flex');
         svgMotionStage.classList.remove('hidden');
         if (!activeSvgElement) ensureSvgElementInStage();
-        if (svgCodeEditor.value.trim() && !userSvgDrawFn) {
-          compileAndRunSvg(false);
-        }
+        if (svgCodeEditor.value.trim() && !userSvgDrawFn) compileAndRunSvg(false);
         renderFrame(currentTime);
         updateTimeUI();
         setTopStatus('SVG MODE', 'cyan');
       } else {
-        canvasBtn.className = 'px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-wide bg-amber-500 text-slate-950 neon-glow-amber transition';
-        svgBtn.className = 'px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-slate-400 hover:text-slate-200 flex items-center gap-1.5 transition';
+        canvasBtn.className = 'px-2.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-wide bg-amber-500 text-slate-950 neon-glow-amber transition whitespace-nowrap';
+        svgBtn.className = 'px-2.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-slate-400 hover:text-slate-200 flex items-center gap-1.5 transition whitespace-nowrap';
         panelSvg.classList.add('hidden');
         panelSvg.classList.remove('flex');
         svgMotionStage.classList.add('hidden');
         panelKode.classList.remove('hidden');
         panelVisual.classList.add('hidden');
-        kodeTab.className = 'px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 bg-indigo-600/25 text-indigo-200 border border-indigo-500/40 transition';
-        visualTab.className = 'px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 text-slate-400 hover:text-slate-200 border border-transparent transition';
-        if (codeEditor.value.trim() && !userDrawFn) {
-          compileAndRun(false);
-        }
+        kodeTab.className = 'flex-1 md:flex-none justify-center px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 bg-indigo-600/25 text-indigo-200 border border-indigo-500/40 transition whitespace-nowrap';
+        visualTab.className = 'flex-1 md:flex-none justify-center px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 text-slate-400 hover:text-slate-200 border border-transparent transition whitespace-nowrap';
+        if (codeEditor.value.trim() && !userDrawFn) compileAndRun(false);
         renderFrame(currentTime);
         updateTimeUI();
         setTopStatus(userDrawFn ? 'READY' : 'KOSONG', userDrawFn ? 'emerald' : 'amber');
@@ -2316,57 +2242,46 @@
       svgCodeEditor.value = '';
       compileAndRunSvg(false);
     });
-
-    document.getElementById('btnRunSvg').addEventListener('click', () => {
-      compileAndRunSvg(true);
-    });
+    document.getElementById('btnRunSvg').addEventListener('click', () => compileAndRunSvg(true));
 
     btnToggleAudioLayoutEditor.addEventListener('click', () => {
       const isHidden = audioLayoutEditorDrawer.classList.contains('hidden');
       audioLayoutEditorDrawer.classList.toggle('hidden', !isHidden);
       btnToggleAudioLayoutEditor.setAttribute('aria-expanded', String(isHidden));
-      audioLayoutBtnLabel.textContent = isHidden ? 'Tutup Tata Letak Suara' : 'Editor Tata Letak Suara';
+      audioLayoutBtnLabel.textContent = isHidden ? 'Tutup Tata Letak' : 'Tata Letak Suara';
       updateAudioLayoutUI();
     });
 
     audioFileInput.addEventListener('change', e => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
-      if (importedAudioUrl) {
-        URL.revokeObjectURL(importedAudioUrl);
-      }
+      if (importedAudioUrl) URL.revokeObjectURL(importedAudioUrl);
       importedAudioUrl = URL.createObjectURL(file);
       importedAudioName = file.name;
       audioEl.src = importedAudioUrl;
       audioEl.load();
       audioEl.onloadedmetadata = () => {
         importedAudioDuration = Number.isFinite(audioEl.duration) ? audioEl.duration : 0;
-        audioLayout.offset = 0;
-        audioLayout.trimStart = 0;
-        audioLayout.trimEnd = importedAudioDuration;
+        audioLayout = { offset: 0, trimStart: 0, trimEnd: importedAudioDuration, volume: 1, fadeIn: 0, fadeOut: 0 };
         audioFileMeta.textContent = `${file.name} (${importedAudioDuration.toFixed(2)}s)`;
         btnClearAudioFile.classList.remove('hidden');
         updateAudioLayoutUI();
         syncAudioToVideoTime(currentTime, isPlaying);
         showToast(`Audio "${file.name}" diimpor & siap mengikuti alur video.`, 'success');
       };
-      audioEl.onerror = () => {
-        showToast('Gagal memuat file audio. Gunakan format MP3, WAV, OGG, atau M4A.', 'error');
-      };
+      audioEl.onerror = () => showToast('Gagal memuat file audio. Gunakan format MP3, WAV, OGG, atau M4A.', 'error');
     });
 
     btnClearAudioFile.addEventListener('click', () => {
       stopNarration();
-      if (importedAudioUrl) {
-        URL.revokeObjectURL(importedAudioUrl);
-      }
+      if (importedAudioUrl) URL.revokeObjectURL(importedAudioUrl);
       importedAudioUrl = '';
       importedAudioName = '';
       importedAudioDuration = 0;
       audioFileInput.value = '';
       audioEl.removeAttribute('src');
       audioEl.load();
-      audioFileMeta.textContent = 'Belum ada file audio narasi';
+      audioFileMeta.textContent = 'Belum ada file audio';
       btnClearAudioFile.classList.add('hidden');
       audioLayout = { offset: 0, trimStart: 0, trimEnd: 0, volume: 1, fadeIn: 0, fadeOut: 0 };
       updateAudioLayoutUI();
@@ -2374,30 +2289,22 @@
     });
 
     function applyAudioOffset(newOffset) {
-      const clamped = Math.max(0, Math.min(getPreviewDuration(), Number(newOffset) || 0));
-      audioLayout.offset = clamped;
+      audioLayout.offset = Math.max(0, Math.min(getPreviewDuration(), Number(newOffset) || 0));
       updateAudioLayoutUI();
       syncAudioToVideoTime(currentTime, isPlaying);
     }
 
     audioOffsetSlider.addEventListener('input', e => applyAudioOffset(e.target.value));
     audioOffsetNum.addEventListener('input', e => applyAudioOffset(e.target.value));
-
     audioTrackBar.addEventListener('click', e => {
       if (!importedAudioUrl || getPreviewDuration() <= 0) return;
       const rect = audioTrackBar.getBoundingClientRect();
       if (rect.width <= 0) return;
-      const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-      applyAudioOffset(ratio * getPreviewDuration());
+      applyAudioOffset(Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width)) * getPreviewDuration());
     });
-
     document.querySelectorAll('.audio-nudge-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const delta = parseFloat(btn.dataset.nudge) || 0;
-        applyAudioOffset(audioLayout.offset + delta);
-      });
+      btn.addEventListener('click', () => applyAudioOffset(audioLayout.offset + (parseFloat(btn.dataset.nudge) || 0)));
     });
-
     audioTrimStartSlider.addEventListener('input', e => {
       const val = Math.max(0, parseFloat(e.target.value) || 0);
       const maxStart = importedAudioDuration > 0.1 ? importedAudioDuration - 0.1 : val;
@@ -2408,37 +2315,27 @@
       updateAudioLayoutUI();
       syncAudioToVideoTime(currentTime, isPlaying);
     });
-
     audioTrimEndSlider.addEventListener('input', e => {
       const val = Math.max(audioLayout.trimStart + 0.1, parseFloat(e.target.value) || 0);
       audioLayout.trimEnd = importedAudioDuration > 0 ? Math.min(importedAudioDuration, val) : val;
       updateAudioLayoutUI();
       syncAudioToVideoTime(currentTime, isPlaying);
     });
-
     audioVolumeSlider.addEventListener('input', e => {
       audioLayout.volume = parseFloat(e.target.value);
       updateAudioLayoutUI();
       syncAudioToVideoTime(currentTime, isPlaying);
     });
-
     audioFadeInSlider.addEventListener('input', e => {
       audioLayout.fadeIn = Math.max(0, parseFloat(e.target.value) || 0);
       updateAudioLayoutUI();
     });
-
     audioFadeOutSlider.addEventListener('input', e => {
       audioLayout.fadeOut = Math.max(0, parseFloat(e.target.value) || 0);
       updateAudioLayoutUI();
     });
-
     document.getElementById('btnResetAudioLayout').addEventListener('click', () => {
-      audioLayout.offset = 0;
-      audioLayout.trimStart = 0;
-      audioLayout.trimEnd = importedAudioDuration || 0;
-      audioLayout.volume = 1;
-      audioLayout.fadeIn = 0;
-      audioLayout.fadeOut = 0;
+      audioLayout = { offset: 0, trimStart: 0, trimEnd: importedAudioDuration || 0, volume: 1, fadeIn: 0, fadeOut: 0 };
       updateAudioLayoutUI();
       syncAudioToVideoTime(currentTime, isPlaying);
       showToast('Tata letak suara dikembalikan ke posisi awal.', 'info');
@@ -2452,20 +2349,12 @@
         return;
       }
       const text = getNarrationForCurrentScene() || narrationTextInput.value.trim();
-      if (!text) {
-        showToast('Impor file audio atau masukkan teks narasi terlebih dahulu.', 'error');
-        return;
-      }
+      if (!text) { showToast('Impor file audio atau masukkan teks narasi terlebih dahulu.', 'error'); return; }
       speakNarrationText(text);
     });
-
     document.getElementById('btnStopNarration').addEventListener('click', stopNarration);
-    narrationRateInput.addEventListener('input', () => {
-      narrationRateVal.textContent = `${parseFloat(narrationRateInput.value).toFixed(2)}x`;
-    });
-    narrationPitchInput.addEventListener('input', () => {
-      narrationPitchVal.textContent = parseFloat(narrationPitchInput.value).toFixed(2);
-    });
+    narrationRateInput.addEventListener('input', () => { narrationRateVal.textContent = `${parseFloat(narrationRateInput.value).toFixed(2)}x`; });
+    narrationPitchInput.addEventListener('input', () => { narrationPitchVal.textContent = parseFloat(narrationPitchInput.value).toFixed(2); });
     if ('speechSynthesis' in window) {
       populateNarrationVoices();
       window.speechSynthesis.onvoiceschanged = populateNarrationVoices;
@@ -2477,11 +2366,11 @@
       if (enabled) {
         canvasStage.classList.add('checkerboard-bg');
         canvasStage.style.backgroundColor = '';
-        btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35 transition';
+        btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] sm:text-[11px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35 transition';
       } else {
         canvasStage.classList.remove('checkerboard-bg');
         canvasStage.style.backgroundColor = document.getElementById('layerBgColor').value;
-        btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-400 border border-slate-700 transition';
+        btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] sm:text-[11px] font-semibold bg-slate-800 text-slate-400 border border-slate-700 transition';
       }
     }
     document.getElementById('layerAlphaToggle').addEventListener('change', e => setAlphaBg(e.target.checked));
@@ -2495,8 +2384,8 @@
       document.getElementById('safeZoneOverlay').classList.toggle('hidden', !enabled);
       const btn = document.getElementById('btnToggleGridQuick');
       btn.className = enabled
-        ? 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-violet-500/20 text-violet-300 border border-violet-500/40 transition'
-        : 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-400 border border-slate-700 hover:text-slate-200 transition';
+        ? 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] sm:text-[11px] font-semibold bg-violet-500/20 text-violet-300 border border-violet-500/40 transition'
+        : 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] sm:text-[11px] font-semibold bg-slate-800 text-slate-400 border border-slate-700 hover:text-slate-200 transition';
     }
     document.getElementById('layerGridToggle').addEventListener('change', e => setGridOverlay(e.target.checked));
     document.getElementById('btnToggleGridQuick').addEventListener('click', () => setGridOverlay(!document.getElementById('layerGridToggle').checked));
@@ -2526,9 +2415,7 @@
       showToast('Kode dihapus & pratinjau dikosongkan.', 'info');
     });
     codeEditor.addEventListener('input', () => {
-      if (!codeEditor.value.trim()) {
-        clearCanvasAndRuntime();
-      }
+      if (!codeEditor.value.trim()) clearCanvasAndRuntime();
     });
     document.getElementById('btnFormatCode').addEventListener('click', () => {
       codeEditor.value = codeEditor.value.replace(/\r\n/g, '\n').replace(/[ \t]+$/gm, '').trim();
@@ -2550,10 +2437,7 @@
 
     document.getElementById('btnSavePreset').addEventListener('click', () => {
       const name = document.getElementById('presetNameInput').value.trim();
-      if (!name) {
-        showToast('Masukkan nama preset terlebih dahulu.', 'error');
-        return;
-      }
+      if (!name) { showToast('Masukkan nama preset terlebih dahulu.', 'error'); return; }
       const presets = loadPresetsFromStorage();
       presets[name] = codeEditor.value;
       localStorage.setItem(PRESETS_KEY, JSON.stringify(presets));
@@ -2583,35 +2467,22 @@
 
     document.getElementById('btnPlayPause').addEventListener('click', () => {
       if (studioMode === 'svg') {
-        if (!svgCodeEditor.value.trim()) {
-          showToast('Tempel kode SVG dulu untuk menjalankan pratinjau SVG Motion.', 'error');
-          return;
-        }
+        if (!svgCodeEditor.value.trim()) { showToast('Tempel kode SVG dulu untuk menjalankan pratinjau SVG Motion.', 'error'); return; }
         if (!userSvgDrawFn && !compileAndRunSvg(false)) return;
         isPlaying = !isPlaying;
         lastTimestamp = null;
         syncPlayPauseUI();
         if (!isPlaying) stopNarration();
-        else {
-          syncAudioToVideoTime(currentTime, true);
-          maybeSpeakForCurrentTime();
-        }
+        else { syncAudioToVideoTime(currentTime, true); maybeSpeakForCurrentTime(); }
         return;
       }
-      if (!codeEditor.value.trim()) {
-        clearCanvasAndRuntime();
-        showToast('Tempel kode JavaScript dulu untuk menjalankan pratinjau.', 'error');
-        return;
-      }
+      if (!codeEditor.value.trim()) { clearCanvasAndRuntime(); showToast('Tempel kode JavaScript dulu untuk menjalankan pratinjau.', 'error'); return; }
       if (!userDrawFn && !compileAndRun(false)) return;
       isPlaying = !isPlaying;
       lastTimestamp = null;
       syncPlayPauseUI();
       if (!isPlaying) stopNarration();
-      else {
-        syncAudioToVideoTime(currentTime, true);
-        maybeSpeakForCurrentTime();
-      }
+      else { syncAudioToVideoTime(currentTime, true); maybeSpeakForCurrentTime(); }
     });
     document.getElementById('btnResetTime').addEventListener('click', () => {
       stopNarration();
@@ -2622,38 +2493,28 @@
     });
     document.getElementById('btnStepBack').addEventListener('click', () => {
       if (!userDrawFn && !(studioMode === 'svg' && userSvgDrawFn)) return;
-      isPlaying = false;
-      syncPlayPauseUI();
-      stopNarration();
+      isPlaying = false; syncPlayPauseUI(); stopNarration();
       currentTime = (currentTime - 1 / fps + getPreviewDuration()) % getPreviewDuration();
-      renderFrame(currentTime);
-      updateTimeUI();
-      syncAudioToVideoTime(currentTime, false);
+      renderFrame(currentTime); updateTimeUI(); syncAudioToVideoTime(currentTime, false);
     });
     document.getElementById('btnStepFwd').addEventListener('click', () => {
       if (!userDrawFn && !(studioMode === 'svg' && userSvgDrawFn)) return;
-      isPlaying = false;
-      syncPlayPauseUI();
-      stopNarration();
+      isPlaying = false; syncPlayPauseUI(); stopNarration();
       currentTime = (currentTime + 1 / fps) % getPreviewDuration();
-      renderFrame(currentTime);
-      updateTimeUI();
-      syncAudioToVideoTime(currentTime, false);
+      renderFrame(currentTime); updateTimeUI(); syncAudioToVideoTime(currentTime, false);
     });
     timelineSlider.addEventListener('input', e => {
       currentTime = parseFloat(e.target.value);
-      renderFrame(currentTime);
-      updateTimeUI();
-      syncAudioToVideoTime(currentTime, isPlaying);
+      renderFrame(currentTime); updateTimeUI(); syncAudioToVideoTime(currentTime, isPlaying);
     });
 
     document.querySelectorAll('.engine-mode-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         renderMode = btn.dataset.mode;
         document.querySelectorAll('.engine-mode-btn').forEach(b => {
-          b.className = 'engine-mode-btn px-3.5 py-1.5 rounded-lg text-[11px] font-bold tracking-wide text-slate-400 hover:text-slate-200 border border-transparent transition';
+          b.className = 'engine-mode-btn flex-1 sm:flex-none px-2.5 sm:px-3.5 py-1.5 rounded-lg text-[10.5px] sm:text-[11px] font-bold tracking-wide text-slate-400 hover:text-slate-200 border border-transparent transition whitespace-nowrap';
         });
-        btn.className = 'engine-mode-btn px-3.5 py-1.5 rounded-lg text-[11px] font-bold tracking-wide bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 neon-glow-cyan transition';
+        btn.className = 'engine-mode-btn flex-1 sm:flex-none px-2.5 sm:px-3.5 py-1.5 rounded-lg text-[10.5px] sm:text-[11px] font-bold tracking-wide bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 neon-glow-cyan transition whitespace-nowrap';
         updateEngineUI();
       });
     });
@@ -2662,14 +2523,14 @@
       btn.addEventListener('click', () => {
         outputFormat = btn.dataset.format;
         document.querySelectorAll('.format-btn').forEach(b => {
-          b.className = 'format-btn px-3.5 py-2 rounded-xl text-[11px] font-bold tracking-wide bg-studio-bg text-slate-300 border border-studio-border hover:border-slate-600 transition';
+          b.className = 'format-btn flex-1 sm:flex-none px-3 sm:px-3.5 py-2 rounded-xl text-[10.5px] sm:text-[11px] font-bold tracking-wide bg-studio-bg text-slate-300 border border-studio-border hover:border-slate-600 transition whitespace-nowrap';
         });
         if (outputFormat === 'mp4') {
-          btn.className = 'format-btn px-3.5 py-2 rounded-xl text-[11px] font-bold tracking-wide bg-gradient-to-r from-indigo-600 to-violet-600 text-white border border-indigo-400/50 neon-glow-purple transition';
+          btn.className = 'format-btn flex-1 sm:flex-none px-3 sm:px-3.5 py-2 rounded-xl text-[10.5px] sm:text-[11px] font-bold tracking-wide bg-gradient-to-r from-indigo-600 to-violet-600 text-white border border-indigo-400/50 neon-glow-purple transition whitespace-nowrap';
         } else if (outputFormat === 'pngzip') {
-          btn.className = 'format-btn px-3.5 py-2 rounded-xl text-[11px] font-bold tracking-wide bg-teal-500/20 text-teal-200 border border-teal-400/50 transition';
+          btn.className = 'format-btn flex-1 sm:flex-none px-3 sm:px-3.5 py-2 rounded-xl text-[10.5px] sm:text-[11px] font-bold tracking-wide bg-teal-500/20 text-teal-200 border border-teal-400/50 transition whitespace-nowrap';
         } else {
-          btn.className = 'format-btn px-3.5 py-2 rounded-xl text-[11px] font-bold tracking-wide bg-cyan-500/20 text-cyan-200 border border-cyan-400/50 transition';
+          btn.className = 'format-btn flex-1 sm:flex-none px-3 sm:px-3.5 py-2 rounded-xl text-[10.5px] sm:text-[11px] font-bold tracking-wide bg-cyan-500/20 text-cyan-200 border border-cyan-400/50 transition whitespace-nowrap';
         }
         updateEngineUI();
       });
@@ -2678,16 +2539,11 @@
     resolutionSelect.addEventListener('change', applyCanvasSpecs);
     ratioSelect.addEventListener('change', () => {
       codeRequestedRatio = null;
-      if (promptRatioSelect && promptRatioSelect.value !== ratioSelect.value) {
-        promptRatioSelect.value = ratioSelect.value;
-      }
+      if (promptRatioSelect && promptRatioSelect.value !== ratioSelect.value) promptRatioSelect.value = ratioSelect.value;
       applyCanvasSpecs();
       syncRuntimeIndicators();
     });
-    fpsSelect.addEventListener('change', () => {
-      fps = parseInt(fpsSelect.value, 10) || 30;
-      applyCanvasSpecs();
-    });
+    fpsSelect.addEventListener('change', () => { fps = parseInt(fpsSelect.value, 10) || 30; applyCanvasSpecs(); });
 
     btnStartRender.addEventListener('click', startRender);
     btnCancelRender.addEventListener('click', () => { cancelRequested = true; stopNarration(); });
